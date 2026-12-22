@@ -1,0 +1,412 @@
+---
+import KioLayout from "@layouts/KioLayout.astro";
+
+const projects = [
+	{
+		no: "01",
+		glyph: "量",
+		tag: "Quant · 单一商品期货",
+		title: "单一商品期货量化",
+		desc: "围绕单一商品期货品种，搭建从数据、信号到执行的系统化研究。",
+		note: "比起预测涨跌，我更关心的是：这套方法能不能在不同的市场阶段里被反复验证。",
+		tags: ["量化研究", "系统化交易", "单一品种"],
+		status: "进行中",
+	},
+	{
+		no: "02",
+		glyph: "游",
+		tag: "To C · 创意旅游生态",
+		title: "创意旅游生态应用",
+		desc: "一个面向旅行者的 ToC 应用，把灵感、路线与同行的人连接起来。",
+		note: "让旅行不只是打卡，而是一段可以被共同创作、被好好记住的经历。",
+		tags: ["To C", "旅行", "生态应用"],
+		status: "进行中",
+	},
+	{
+		no: "03",
+		glyph: "信",
+		tag: "To B · Australia",
+		title: "Fuse",
+		desc: "面向澳洲分包商的催收维权工具。",
+		note: "让埋头干活的人，不必再为应得的款项反复奔走。",
+		tags: ["To B", "澳洲市场", "催收维权"],
+		status: "进行中",
+	},
+];
+---
+
+<KioLayout title="产品 · Kio" description="Kio 正在做的三件事：单一商品期货量化、创意旅游生态应用，以及面向澳洲分包商的 Fuse。">
+	<header class="kio-subhero">
+		<div class="kio-subhero-mist" aria-hidden="true"></div>
+		<span class="kio-subhero-word" aria-hidden="true">行</span>
+		<div class="kio-container kio-subhero-inner">
+			<p class="kio-kicker">作 · Products</p>
+			<h1 class="kio-page-title">在做的事</h1>
+			<p class="kio-page-lead">Small software, built one at a time.</p>
+			<p class="kio-page-desc">
+				三件正在打磨的事。有的关于数字，有的关于远方，有的关于把应得的东西拿回来。
+			</p>
+		</div>
+	</header>
+
+	<main class="kio-projects">
+		<div class="kio-container kio-projects-list">
+			{projects.map((p, i) => (
+				<article class="kio-project kio-reveal" style={`animation-delay:${i * 70}ms`}>
+					<div class="kio-project-aside">
+						<span class="kio-project-no">{p.no}</span>
+						<span class="kio-project-medallion" aria-hidden="true">{p.glyph}</span>
+						<span class="kio-project-status"><i></i>{p.status}</span>
+					</div>
+					<div class="kio-project-body">
+						<p class="kio-project-tag">{p.tag}</p>
+						<h2>{p.title}</h2>
+						<p class="kio-project-desc">{p.desc}</p>
+						<p class="kio-project-note">{p.note}</p>
+						<ul class="kio-project-tags">
+							{p.tags.map((t) => (
+								<li>{t}</li>
+							))}
+						</ul>
+					</div>
+				</article>
+			))}
+		</div>
+	</main>
+
+	<section class="kio-more">
+		<div class="kio-container">
+			<div class="kio-more-card kio-reveal">
+				<span class="kio-more-mark" aria-hidden="true">待</span>
+				<p class="kio-kicker kio-kicker-center">留白 · More to come</p>
+				<h2>更多作品，正在路上。</h2>
+				<p>
+					有些想法还在纸上，有些代码还没写完。等它们长大一点，会出现在这里。
+				</p>
+				<div class="kio-more-actions">
+					<a href="/" class="kio-button kio-button-ghost">回到首页</a>
+					<a href="mailto:xuejiashuai0629@gmail.com" class="kio-button kio-button-primary">
+						<span>来信聊聊</span><i aria-hidden="true">→</i>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</KioLayout>
+
+<style>
+	.kio-subhero {
+		position: relative;
+		padding: 10.5rem 1.5rem 4.5rem;
+		overflow: hidden;
+		border-bottom: 1px solid rgba(95, 128, 115, 0.14);
+	}
+
+	.kio-subhero-mist {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(180deg, rgba(248, 245, 238, 0.35) 0%, rgba(248, 245, 238, 0.72) 55%, rgba(245, 241, 231, 0.98) 100%),
+			url("/images/mist.jpg") center 35% / cover no-repeat;
+		opacity: 0.8;
+		pointer-events: none;
+	}
+
+	.kio-subhero-inner {
+		position: relative;
+		z-index: 2;
+	}
+
+	.kio-subhero-word {
+		position: absolute;
+		right: 4vw;
+		top: 6.5rem;
+		z-index: 1;
+		font-family: var(--font-calligraphy);
+		font-size: clamp(9rem, 22vw, 17rem);
+		line-height: 1;
+		color: rgba(74, 105, 92, 0.12);
+		pointer-events: none;
+		user-select: none;
+		transform: rotate(3deg);
+	}
+
+	.kio-page-title {
+		margin-top: 0.9rem;
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 5.5vw, 4rem);
+		font-weight: 400;
+		line-height: 1.25;
+		letter-spacing: 0.1em;
+		color: #28322d;
+	}
+
+	.kio-page-lead {
+		margin-top: 0.9rem;
+		font-family: var(--font-latin);
+		font-style: italic;
+		font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+		color: #587163;
+	}
+
+	.kio-page-desc {
+		margin-top: 1.1rem;
+		max-width: 32rem;
+		font-size: 0.93rem;
+		line-height: 2;
+		color: #615b4f;
+	}
+
+	.kio-projects {
+		padding: clamp(3rem, 7vw, 5.5rem) 1.5rem 0;
+	}
+
+	.kio-projects-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.kio-project {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		gap: clamp(1.5rem, 4vw, 3.5rem);
+		align-items: stretch;
+		padding: 2.3rem clamp(1.5rem, 4vw, 3rem);
+		border-radius: 1.3rem;
+		background: linear-gradient(150deg, rgba(255, 253, 248, 0.9), rgba(250, 246, 236, 0.66));
+		border: 1px solid rgba(95, 128, 115, 0.17);
+		box-shadow:
+			0 24px 56px -40px rgba(44, 58, 49, 0.5),
+			inset 0 1px 0 rgba(255, 255, 255, 0.85);
+		position: relative;
+		overflow: hidden;
+		transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.4s ease, box-shadow 0.5s ease;
+	}
+
+	.kio-project::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 2.3rem;
+		bottom: 2.3rem;
+		width: 2px;
+		background: linear-gradient(180deg, transparent, rgba(181, 70, 47, 0.55), rgba(179, 148, 86, 0.3), transparent);
+		opacity: 0;
+		transition: opacity 0.4s ease;
+	}
+
+	.kio-project:hover {
+		transform: translateY(-5px);
+		border-color: rgba(179, 148, 86, 0.5);
+		box-shadow: 0 34px 64px -40px rgba(44, 58, 49, 0.55);
+	}
+
+	.kio-project:hover::before {
+		opacity: 1;
+	}
+
+	.kio-project-aside {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+		position: relative;
+		z-index: 1;
+	}
+
+	.kio-project-no {
+		font-family: var(--font-latin);
+		font-size: 2.4rem;
+		font-weight: 500;
+		line-height: 1;
+		color: rgba(74, 100, 88, 0.35);
+		letter-spacing: 0.02em;
+	}
+
+	.kio-project-medallion {
+		display: grid;
+		place-items: center;
+		width: 4.7rem;
+		height: 4.7rem;
+		border-radius: 50%;
+		font-family: var(--font-calligraphy);
+		font-size: 2.35rem;
+		line-height: 1;
+		color: #355245;
+		background: radial-gradient(circle at 38% 32%, #ffffff, #eef3ee 58%, #dfe9e2 100%);
+		border: 1px solid rgba(95, 128, 115, 0.35);
+		box-shadow:
+			inset 0 0 0 4px rgba(255, 255, 255, 0.7),
+			0 0 0 1px rgba(179, 148, 86, 0.3),
+			0 14px 24px -16px rgba(45, 67, 55, 0.5);
+		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.kio-project:hover .kio-project-medallion {
+		transform: rotate(-6deg) scale(1.05);
+	}
+
+	.kio-project-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.32rem 0.7rem;
+		border-radius: 999px;
+		border: 1px solid rgba(181, 70, 47, 0.22);
+		background: rgba(181, 70, 47, 0.055);
+		font-size: 0.66rem;
+		letter-spacing: 0.14em;
+		color: #7a4638;
+		white-space: nowrap;
+	}
+
+	.kio-project-status i {
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--vermilion);
+		box-shadow: 0 0 0 3px rgba(181, 70, 47, 0.12);
+	}
+
+	.kio-project-body {
+		position: relative;
+		z-index: 1;
+	}
+
+	.kio-project-tag {
+		font-size: 0.69rem;
+		font-weight: 500;
+		letter-spacing: 0.22em;
+		color: #8b8170;
+		text-transform: uppercase;
+	}
+
+	.kio-project-body h2 {
+		margin-top: 0.55rem;
+		font-family: var(--font-display);
+		font-size: clamp(1.65rem, 3vw, 2.2rem);
+		font-weight: 400;
+		line-height: 1.32;
+		letter-spacing: 0.05em;
+		color: #28332d;
+	}
+
+	.kio-project-desc {
+		margin-top: 0.95rem;
+		font-size: 0.98rem;
+		line-height: 2;
+		color: #423f37;
+	}
+
+	.kio-project-note {
+		margin-top: 0.55rem;
+		font-size: 0.9rem;
+		line-height: 2;
+		color: #6a6356;
+	}
+
+	.kio-project-tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+		margin: 1.35rem 0 0;
+		padding: 0;
+	}
+
+	.kio-project-tags li {
+		padding: 0.3rem 0.75rem;
+		border-radius: 999px;
+		border: 1px solid rgba(95, 128, 115, 0.22);
+		background: rgba(255, 254, 250, 0.5);
+		font-size: 0.68rem;
+		letter-spacing: 0.1em;
+		color: #52655b;
+	}
+
+	.kio-more {
+		padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem 0;
+	}
+
+	.kio-more-card {
+		position: relative;
+		max-width: 56rem;
+		margin: 0 auto;
+		padding: clamp(2.6rem, 6vw, 4rem) 1.5rem;
+		text-align: center;
+		border-radius: 1.4rem;
+		border: 1px dashed rgba(95, 128, 115, 0.32);
+		background: rgba(255, 253, 248, 0.5);
+		overflow: hidden;
+	}
+
+	.kio-more-mark {
+		position: absolute;
+		right: 1.2rem;
+		bottom: -2rem;
+		font-family: var(--font-calligraphy);
+		font-size: 9rem;
+		line-height: 1;
+		color: rgba(95, 128, 115, 0.09);
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.kio-more-card h2 {
+		margin-top: 0.9rem;
+		font-family: var(--font-display);
+		font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+		font-weight: 400;
+		letter-spacing: 0.08em;
+		color: #2d3832;
+	}
+
+	.kio-more-card > p:not(.kio-kicker) {
+		margin: 0.9rem auto 0;
+		max-width: 28rem;
+		font-size: 0.9rem;
+		line-height: 2;
+		color: #655e52;
+	}
+
+	.kio-more-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-top: 1.8rem;
+	}
+
+	@media (max-width: 760px) {
+		.kio-subhero {
+			padding-top: 8.5rem;
+		}
+		.kio-subhero-word {
+			right: -1rem;
+			top: 5.5rem;
+			opacity: 0.7;
+		}
+		.kio-project {
+			grid-template-columns: 1fr;
+			gap: 1.2rem;
+			padding: 1.7rem 1.35rem;
+		}
+		.kio-project-aside {
+			flex-direction: row;
+			align-items: center;
+			gap: 0.9rem;
+		}
+		.kio-project-no {
+			font-size: 1.7rem;
+		}
+		.kio-project-medallion {
+			width: 3.6rem;
+			height: 3.6rem;
+			font-size: 1.8rem;
+		}
+		.kio-project-status {
+			margin-left: auto;
+		}
+	}
+</style>

@@ -1,0 +1,1482 @@
+---
+import { Icon } from "astro-icon/components";
+import KioLayout from "@layouts/KioLayout.astro";
+import { profileConfig } from "../config";
+
+const nowItems = [
+	{
+		index: "壹",
+		no: "01",
+		glyph: "量",
+		tag: "Quant · 单一商品期货",
+		title: "单一商品期货量化",
+		desc: "在 K 线与概率之间，寻找可以反复验证的边际。",
+		meta: "单一品种 · 系统化交易",
+	},
+	{
+		index: "贰",
+		no: "02",
+		glyph: "游",
+		tag: "To C · 创意旅游生态",
+		title: "创意旅游生态应用",
+		desc: "把一趟旅行的灵感、路线与同行的人，安放在同一个地方。",
+		meta: "面向旅行者 · 生态应用",
+	},
+	{
+		index: "叁",
+		no: "03",
+		glyph: "信",
+		tag: "To B · Australia",
+		title: "Fuse",
+		desc: "帮助澳洲分包商催收维权，让应得的款项不再被拖延。",
+		meta: "澳洲市场 · 分包商",
+	},
+];
+
+const petals = [
+	{ left: "8%", delay: "0s", duration: "19s", drift: "7rem", scale: 0.9 },
+	{ left: "21%", delay: "6s", duration: "23s", drift: "-5rem", scale: 0.65 },
+	{ left: "33%", delay: "12s", duration: "26s", drift: "9rem", scale: 1.05 },
+	{ left: "47%", delay: "3s", duration: "21s", drift: "-7rem", scale: 0.75 },
+	{ left: "58%", delay: "9s", duration: "24s", drift: "6rem", scale: 0.85 },
+	{ left: "68%", delay: "1s", duration: "18s", drift: "-8rem", scale: 0.7 },
+	{ left: "79%", delay: "14s", duration: "27s", drift: "5rem", scale: 1.0 },
+	{ left: "90%", delay: "7s", duration: "22s", drift: "-6rem", scale: 0.8 },
+];
+---
+
+<KioLayout
+	title="Kio · 薛嘉帅"
+	description="Kio（薛嘉帅），浙江大学竺可桢学院学生。Building small software for global users. I write down what breaks. Shipping in public."
+>
+	<header class="kio-hero" id="top">
+		<div class="kio-hero-bg" aria-hidden="true"></div>
+		<div class="kio-hero-veil" aria-hidden="true"></div>
+		<div class="kio-hero-frame" aria-hidden="true"></div>
+
+		<div class="kio-petals" aria-hidden="true">
+			{petals.map((p) => (
+				<span
+					class="kio-petal"
+					style={`left:${p.left};animation-delay:${p.delay};animation-duration:${p.duration};--drift:${p.drift};--s:${p.scale}`}
+				></span>
+			))}
+		</div>
+
+		<div class="kio-side-poem" aria-hidden="true">
+			<p class="kio-side-text">山色空蒙雨亦奇</p>
+			<p class="kio-side-by">苏轼 · 饮湖上初晴后雨</p>
+			<span class="kio-side-seal">K</span>
+		</div>
+
+		<div class="kio-hero-inner">
+			<div class="kio-hero-copy">
+				<p class="kio-eyebrow">
+					<span class="kio-eyebrow-line"></span>
+					浙江大学 · 竺可桢学院
+				</p>
+
+				<h1 class="kio-hero-title">
+					<span class="kio-hero-latin">Kio</span>
+					<span class="kio-hero-cn">薛嘉帅</span>
+				</h1>
+
+				<div class="kio-hero-rule" aria-hidden="true">
+					<span></span>
+					<i>❖</i>
+					<span></span>
+				</div>
+
+				<p class="kio-hero-lead">
+					Building small software<br />
+					<span>for global users.</span>
+				</p>
+
+				<ul class="kio-hero-lines">
+					<li>Freshman at ZJU.</li>
+					<li>I write down what breaks.</li>
+					<li>Shipping in public.</li>
+				</ul>
+
+				<div class="kio-hero-actions">
+					<a href="/products/" class="kio-btn kio-btn-primary">
+						<span>看看我在做的事</span>
+						<i aria-hidden="true">→</i>
+					</a>
+					<a href="/about/" class="kio-btn kio-btn-ghost">关于我</a>
+				</div>
+			</div>
+		</div>
+
+		<a class="kio-scroll-cue" href="#preface" aria-label="向下阅读">
+			<span>卷首</span>
+			<i aria-hidden="true"></i>
+		</a>
+	</header>
+
+	<main class="kio-main">
+		<!-- 序 -->
+		<section class="kio-section kio-preface" id="preface">
+			<div class="kio-container kio-preface-grid">
+				<div class="kio-portrait-stage kio-reveal">
+					<div class="kio-portrait-halo" aria-hidden="true"></div>
+					<div class="kio-portrait-disc">
+						<img
+							src="/images/kio-avatar.webp"
+							alt="Kio 的头像：蓝发、戴黑色长翅帽、身穿红色汉服的女孩"
+							width="900"
+							height="1016"
+							loading="eager"
+						/>
+					</div>
+					<img class="kio-plum" src="/images/plum.jpg" alt="" aria-hidden="true" loading="lazy" />
+					<span class="kio-portrait-stamp" aria-hidden="true">K</span>
+					<p class="kio-portrait-caption">读书 · 写代码 · 看山水</p>
+				</div>
+
+				<div class="kio-preface-text kio-reveal">
+					<p class="kio-kicker">序 · Preface</p>
+					<h2 class="kio-title">
+						在山水之间，<br />
+						写一些小而美的东西。
+					</h2>
+					<p class="kio-lead">
+						我是 Kio，浙江大学竺可桢学院的大一学生。现在在做三件事：一套单一商品期货的量化系统、一个关于创意旅游的 ToC 应用，以及为澳洲分包商催收维权的 ToB 工具 Fuse。
+					</p>
+					<p class="kio-body-text">
+						我把做过的事、踩过的坑、想明白的道理，都记在这里。如果你碰巧也在做着什么小而美的东西，欢迎来信。
+					</p>
+					<p class="kio-quote">把事做成，再把它写下来。</p>
+					<p class="kio-signature">Kio <span>·</span> 薛嘉帅</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- 今 -->
+		<section class="kio-section kio-now" id="now">
+			<div class="kio-container">
+				<header class="kio-section-head kio-reveal">
+					<p class="kio-kicker">今 · Now</p>
+					<h2 class="kio-title">此刻在做的事</h2>
+					<p class="kio-sub">Three things on my desk, in the season of building.</p>
+				</header>
+
+				<div class="kio-now-grid">
+					{nowItems.map((item, i) => (
+						<article class="kio-now-card kio-reveal" style={`animation-delay:${i * 90}ms`}>
+							<span class="kio-card-num" aria-hidden="true">{item.index}</span>
+							<div class="kio-card-head">
+								<span class="kio-card-medallion" aria-hidden="true">{item.glyph}</span>
+								<span class="kio-card-no">{item.no}</span>
+							</div>
+							<p class="kio-card-tag">{item.tag}</p>
+							<h3 class="kio-card-title">{item.title}</h3>
+							<p class="kio-card-desc">{item.desc}</p>
+							<div class="kio-card-foot">
+								<span class="kio-card-meta">{item.meta}</span>
+								<span class="kio-card-status"><i></i>进行中</span>
+							</div>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<div class="kio-mist-band" aria-hidden="true"></div>
+
+		<!-- 作 -->
+		<section class="kio-section kio-gallery" id="works">
+			<div class="kio-container">
+				<header class="kio-section-head kio-reveal">
+					<p class="kio-kicker">作 · Works</p>
+					<h2 class="kio-title">作品与文字</h2>
+					<p class="kio-sub">这里暂时留白，等故事长出来。</p>
+				</header>
+
+				<div class="kio-gallery-grid">
+					<a href="/products/" class="kio-empty-card kio-reveal">
+						<span class="kio-empty-mark" aria-hidden="true">作</span>
+						<div>
+							<p class="kio-empty-label">Products</p>
+							<h3>产品</h3>
+							<p>新作尚未揭幕，正在打磨中。</p>
+						</div>
+						<span class="kio-link-more">先看看我在做的事 <i aria-hidden="true">→</i></span>
+					</a>
+					<a href="/blog/" class="kio-empty-card kio-reveal" style="animation-delay:90ms">
+						<span class="kio-empty-mark" aria-hidden="true">文</span>
+						<div>
+							<p class="kio-empty-label">Writing</p>
+							<h3>文章</h3>
+							<p>墨迹未干，留待来日。</p>
+						</div>
+						<span class="kio-link-more">去看看文章页 <i aria-hidden="true">→</i></span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- 信 -->
+		<section class="kio-section kio-contact" id="contact">
+			<div class="kio-container">
+				<div class="kio-contact-card kio-reveal">
+					<span class="kio-contact-ornament kio-ornament-left" aria-hidden="true">云</span>
+					<span class="kio-contact-ornament kio-ornament-right" aria-hidden="true">起</span>
+					<p class="kio-kicker kio-kicker-center">信 · Letter</p>
+					<h2 class="kio-title">不妨来信</h2>
+					<p class="kio-contact-sub">
+						If you are building something small and beautiful,<br />
+						I would love to hear about it.
+					</p>
+
+					<div class="kio-contact-email">
+						<a href="mailto:xuejiashuai0629@gmail.com">xuejiashuai0629@gmail.com</a>
+						<button type="button" class="kio-copy-btn" data-copy="xuejiashuai0629@gmail.com">
+							复制
+						</button>
+					</div>
+
+					<div class="kio-contact-socials">
+						{profileConfig.links.map((item) => (
+							<a
+								href={item.url}
+								target="_blank"
+								rel="noopener noreferrer me"
+								aria-label={item.name}
+							>
+								<Icon name={item.icon} class="text-[1.05rem]" />
+								<span>{item.name}</span>
+							</a>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<div class="kio-toast" role="status" aria-live="polite">已复制到剪贴板</div>
+</KioLayout>
+
+<style>
+	/* ============ Hero ============ */
+	.kio-hero {
+		position: relative;
+		min-height: clamp(660px, 100svh, 1000px);
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.kio-hero-bg {
+		position: absolute;
+		inset: -4% 0;
+		z-index: -3;
+		background: url("/images/hero.jpg") center bottom / cover no-repeat;
+		transform: translate3d(0, var(--hero-shift, 0px), 0) scale(1.03);
+		will-change: transform;
+		filter: saturate(0.96) contrast(0.98) brightness(1.02);
+	}
+
+	.kio-hero-veil {
+		position: absolute;
+		inset: 0;
+		z-index: -2;
+		background:
+			linear-gradient(90deg, rgba(248, 245, 238, 0.94) 0%, rgba(248, 245, 238, 0.82) 26%, rgba(248, 245, 238, 0.34) 52%, rgba(248, 245, 238, 0.02) 74%, rgba(248, 245, 238, 0) 100%),
+			linear-gradient(180deg, rgba(248, 245, 238, 0.55) 0%, rgba(248, 245, 238, 0) 26%, rgba(248, 245, 238, 0.08) 70%, rgba(245, 241, 231, 0.96) 100%);
+	}
+
+	.kio-hero-frame {
+		position: absolute;
+		inset: 1.25rem;
+		z-index: 1;
+		border: 1px solid rgba(95, 128, 115, 0.16);
+		border-radius: 4px;
+		pointer-events: none;
+	}
+
+	.kio-hero-frame::before,
+	.kio-hero-frame::after {
+		content: "";
+		position: absolute;
+		width: 2.2rem;
+		height: 2.2rem;
+		border-color: rgba(181, 70, 47, 0.55);
+		border-style: solid;
+	}
+
+	.kio-hero-frame::before {
+		top: 0.55rem;
+		left: 0.55rem;
+		border-width: 1px 0 0 1px;
+	}
+
+	.kio-hero-frame::after {
+		right: 0.55rem;
+		bottom: 0.55rem;
+		border-width: 0 1px 1px 0;
+	}
+
+	.kio-petals {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		overflow: hidden;
+	}
+
+	.kio-petal {
+		position: absolute;
+		top: -6vh;
+		width: 12px;
+		height: 8px;
+		border-radius: 80% 0 80% 0;
+		background: radial-gradient(circle at 30% 30%, #d46a4e, #a83e29 70%);
+		opacity: 0;
+		animation-name: kio-petal-fall;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+		transform: scale(var(--s, 1));
+		filter: blur(0.2px);
+	}
+
+	@keyframes kio-petal-fall {
+		0% {
+			transform: translate3d(0, -8vh, 0) rotate(0deg) scale(var(--s, 1));
+			opacity: 0;
+		}
+		8% {
+			opacity: 0.65;
+		}
+		50% {
+			transform: translate3d(var(--drift, 4rem), 52vh, 0) rotate(220deg) scale(var(--s, 1));
+		}
+		92% {
+			opacity: 0.35;
+		}
+		100% {
+			transform: translate3d(calc(var(--drift, 4rem) * -0.4), 108vh, 0) rotate(520deg) scale(var(--s, 1));
+			opacity: 0;
+		}
+	}
+
+	.kio-side-poem {
+		position: absolute;
+		right: 2.6rem;
+		bottom: 5.5rem;
+		z-index: 2;
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+		writing-mode: vertical-rl;
+		text-orientation: upright;
+		color: rgba(44, 72, 62, 0.62);
+		pointer-events: none;
+	}
+
+	.kio-side-text {
+		font-family: var(--font-calligraphy);
+		font-size: 1.62rem;
+		letter-spacing: 0.32em;
+		line-height: 1.2;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+	}
+
+	.kio-side-by {
+		font-family: var(--font-body);
+		font-size: 0.58rem;
+		letter-spacing: 0.24em;
+		color: rgba(70, 78, 70, 0.55);
+		margin-top: 0.4rem;
+	}
+
+	.kio-side-seal {
+		align-self: flex-end;
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 0.2rem;
+		background: rgba(181, 70, 47, 0.86);
+		color: #fdf6e8;
+		font-family: var(--font-latin);
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0;
+		writing-mode: horizontal-tb;
+	}
+
+	.kio-hero-inner {
+		position: relative;
+		z-index: 3;
+		width: 100%;
+		max-width: 74rem;
+		margin: 0 auto;
+		padding: 8.5rem 2.5rem 6.5rem;
+	}
+
+	.kio-hero-copy {
+		max-width: 34rem;
+	}
+
+	.kio-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+		font-size: 0.74rem;
+		font-weight: 500;
+		letter-spacing: 0.34em;
+		color: #5c5b50;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+	}
+
+	.kio-eyebrow-line {
+		display: inline-block;
+		width: 2.6rem;
+		height: 1px;
+		background: linear-gradient(90deg, rgba(181, 70, 47, 0.8), rgba(179, 148, 86, 0.2));
+	}
+
+	.kio-hero-title {
+		margin-top: 1.4rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+	}
+
+	.kio-hero-latin {
+		font-family: var(--font-latin);
+		font-style: italic;
+		font-weight: 500;
+		font-size: clamp(6.5rem, 15.5vw, 11.5rem);
+		line-height: 0.82;
+		letter-spacing: -0.015em;
+		color: #24332d;
+		text-shadow: 0 2px 24px rgba(255, 253, 245, 0.85);
+	}
+
+	.kio-hero-cn {
+		margin-top: 1.1rem;
+		font-family: var(--font-display);
+		font-size: clamp(1.05rem, 2vw, 1.35rem);
+		letter-spacing: 0.62em;
+		color: #5b5548;
+		padding-left: 0.35rem;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+	}
+
+	.kio-hero-rule {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		width: min(22rem, 80%);
+		margin: 1.9rem 0 1.4rem;
+		color: rgba(181, 70, 47, 0.7);
+		font-size: 0.62rem;
+	}
+
+	.kio-hero-rule span {
+		flex: 1;
+		height: 1px;
+		background: linear-gradient(90deg, rgba(95, 128, 115, 0.5), rgba(95, 128, 115, 0.08));
+	}
+
+	.kio-hero-rule span:last-child {
+		background: linear-gradient(90deg, rgba(95, 128, 115, 0.08), rgba(95, 128, 115, 0.5));
+	}
+
+	.kio-hero-lead {
+		font-family: var(--font-latin);
+		font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+		font-weight: 500;
+		line-height: 1.12;
+		letter-spacing: 0.005em;
+		color: #2d3c36;
+		text-shadow: 0 1px 16px rgba(255, 253, 245, 0.9);
+	}
+
+	.kio-hero-lead span {
+		font-style: italic;
+		color: #446556;
+	}
+
+	.kio-hero-lines {
+		list-style: none;
+		margin: 1.35rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.42rem;
+		font-family: var(--font-latin);
+		font-size: 1.02rem;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #5a584d;
+	}
+
+	.kio-hero-lines li {
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+	}
+
+	.kio-hero-lines li::before {
+		content: "";
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: rgba(181, 70, 47, 0.75);
+		flex: none;
+	}
+
+	.kio-hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
+		margin-top: 2.2rem;
+	}
+
+	.kio-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		height: 3rem;
+		padding: 0 1.6rem;
+		border-radius: 999px;
+		font-family: var(--font-body);
+		font-size: 0.84rem;
+		font-weight: 500;
+		letter-spacing: 0.16em;
+		text-decoration: none;
+		transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+	}
+
+	.kio-btn i {
+		font-style: normal;
+		font-size: 1rem;
+		transition: transform 0.35s ease;
+	}
+
+	.kio-btn:hover i {
+		transform: translateX(3px);
+	}
+
+	.kio-btn-primary {
+		background: linear-gradient(135deg, #38594d, #2c4a3f);
+		color: #fbf5e8;
+		border: 1px solid rgba(255, 250, 236, 0.18);
+		box-shadow: 0 16px 34px -18px rgba(35, 64, 52, 0.65);
+	}
+
+	.kio-btn-primary:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 20px 38px -18px rgba(35, 64, 52, 0.72);
+	}
+
+	.kio-btn-ghost {
+		color: #3c4a42;
+		border: 1px solid rgba(95, 128, 115, 0.45);
+		background: rgba(255, 253, 248, 0.55);
+		backdrop-filter: blur(6px);
+	}
+
+	.kio-btn-ghost:hover {
+		background: rgba(255, 253, 248, 0.9);
+		border-color: rgba(179, 148, 86, 0.65);
+		transform: translateY(-2px);
+	}
+
+	.kio-scroll-cue {
+		position: absolute;
+		left: 50%;
+		bottom: 1.7rem;
+		z-index: 4;
+		transform: translateX(-50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.45rem;
+		text-decoration: none;
+		color: #5f6457;
+		font-size: 0.66rem;
+		letter-spacing: 0.3em;
+		padding-left: 0.3em;
+	}
+
+	.kio-scroll-cue i {
+		display: block;
+		width: 1px;
+		height: 2.4rem;
+		background: linear-gradient(180deg, rgba(95, 128, 115, 0.7), transparent);
+		animation: kio-cue 2.6s ease-in-out infinite;
+		transform-origin: top;
+	}
+
+	@keyframes kio-cue {
+		0%,
+		100% {
+			transform: scaleY(0.55);
+			opacity: 0.45;
+		}
+		50% {
+			transform: scaleY(1);
+			opacity: 1;
+		}
+	}
+
+	/* ============ Shared section bits ============ */
+	.kio-main {
+		position: relative;
+		z-index: 5;
+	}
+
+	.kio-section {
+		position: relative;
+		padding: clamp(4.5rem, 9vw, 7.5rem) 1.5rem;
+	}
+
+	.kio-container {
+		max-width: 70rem;
+		margin: 0 auto;
+	}
+
+	.kio-kicker {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		font-family: var(--font-body);
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.36em;
+		color: #8b8170;
+	}
+
+	.kio-kicker::before {
+		content: "";
+		width: 2rem;
+		height: 1px;
+		background: rgba(179, 148, 86, 0.7);
+	}
+
+	.kio-kicker-center {
+		justify-content: center;
+	}
+
+	.kio-kicker-center::after {
+		content: "";
+		width: 2rem;
+		height: 1px;
+		background: rgba(179, 148, 86, 0.7);
+	}
+
+	.kio-title {
+		margin-top: 1rem;
+		font-family: var(--font-display);
+		font-size: clamp(1.95rem, 3.8vw, 3rem);
+		font-weight: 400;
+		line-height: 1.38;
+		letter-spacing: 0.06em;
+		color: #2a2d27;
+	}
+
+	.kio-sub {
+		margin-top: 0.9rem;
+		font-family: var(--font-latin);
+		font-style: italic;
+		font-size: 1.05rem;
+		letter-spacing: 0.04em;
+		color: #7d7769;
+	}
+
+	.kio-section-head {
+		max-width: 38rem;
+	}
+
+	/* ============ Preface ============ */
+	.kio-preface-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+		gap: clamp(2.5rem, 6vw, 5.5rem);
+		align-items: center;
+	}
+
+	.kio-portrait-stage {
+		position: relative;
+		width: min(24rem, 78vw);
+		aspect-ratio: 1;
+		margin: 0 auto;
+	}
+
+	.kio-portrait-halo {
+		position: absolute;
+		inset: 4%;
+		border-radius: 50%;
+		background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95), rgba(223, 233, 226, 0.65) 55%, transparent 72%);
+		filter: blur(8px);
+		z-index: 0;
+	}
+
+	.kio-portrait-stage::before {
+		content: "";
+		position: absolute;
+		inset: 7%;
+		border-radius: 50%;
+		border: 1px dashed rgba(179, 148, 86, 0.5);
+		z-index: 1;
+		animation: kio-spin 80s linear infinite;
+	}
+
+	@keyframes kio-spin {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+
+	.kio-portrait-disc {
+		position: absolute;
+		inset: 14%;
+		z-index: 3;
+		border-radius: 50%;
+		overflow: hidden;
+		background: #fbf8f1;
+		border: 5px solid rgba(255, 253, 248, 0.9);
+		box-shadow:
+			0 0 0 1px rgba(179, 148, 86, 0.55),
+			0 36px 70px -32px rgba(42, 63, 52, 0.55);
+	}
+
+	.kio-portrait-disc img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 24%;
+		transform: scale(1.04);
+	}
+
+	.kio-portrait-disc::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		box-shadow: inset 0 0 40px rgba(67, 91, 80, 0.18);
+		pointer-events: none;
+	}
+
+	.kio-plum {
+		position: absolute;
+		left: -14%;
+		bottom: -12%;
+		width: 84%;
+		z-index: 4;
+		pointer-events: none;
+		mix-blend-mode: multiply;
+		opacity: 0.92;
+		filter: saturate(0.92);
+		transform: rotate(-4deg);
+	}
+
+	.kio-portrait-stamp {
+		position: absolute;
+		right: 8%;
+		bottom: 16%;
+		z-index: 6;
+		display: grid;
+		place-items: center;
+		width: 2.9rem;
+		height: 2.9rem;
+		border-radius: 0.42rem;
+		background: linear-gradient(145deg, #bb4a33, #a53a26);
+		color: #fdf5e5;
+		font-family: var(--font-latin);
+		font-size: 1.7rem;
+		font-weight: 600;
+		box-shadow:
+			inset 0 0 0 1px rgba(255, 246, 228, 0.4),
+			0 10px 18px -10px rgba(120, 40, 26, 0.6);
+		transform: rotate(4deg);
+	}
+
+	.kio-portrait-caption {
+		position: absolute;
+		left: 50%;
+		bottom: -3rem;
+		transform: translateX(-50%);
+		white-space: nowrap;
+		font-size: 0.68rem;
+		letter-spacing: 0.34em;
+		color: #8b8170;
+	}
+
+	.kio-preface-text .kio-lead {
+		margin-top: 1.7rem;
+		font-size: 1.02rem;
+		line-height: 2.1;
+		color: #3d3b34;
+	}
+
+	.kio-body-text {
+		margin-top: 1.1rem;
+		font-size: 0.94rem;
+		line-height: 2.05;
+		color: #5a554a;
+	}
+
+	.kio-quote {
+		margin: 2rem 0 0;
+		padding: 0.15rem 0 0.15rem 1.15rem;
+		border-left: 2px solid var(--vermilion);
+		font-family: var(--font-display);
+		font-size: 1.22rem;
+		letter-spacing: 0.12em;
+		color: #3d5047;
+	}
+
+	.kio-signature {
+		margin-top: 1.5rem;
+		font-family: var(--font-latin);
+		font-style: italic;
+		font-size: 1.4rem;
+		color: #53685d;
+	}
+
+	.kio-signature span {
+		padding: 0 0.3rem;
+		color: rgba(181, 70, 47, 0.7);
+	}
+
+	/* ============ Now ============ */
+	.kio-now {
+		padding-top: clamp(2rem, 5vw, 3.5rem);
+	}
+
+	.kio-now-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-top: 3rem;
+	}
+
+	.kio-now-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-height: 20rem;
+		padding: 1.9rem 1.75rem 1.6rem;
+		border-radius: 1.2rem;
+		background: linear-gradient(160deg, rgba(255, 253, 248, 0.94), rgba(250, 246, 236, 0.76));
+		border: 1px solid rgba(95, 128, 115, 0.16);
+		box-shadow:
+			0 22px 50px -36px rgba(44, 58, 49, 0.5),
+			inset 0 1px 0 rgba(255, 255, 255, 0.85);
+		overflow: hidden;
+		transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+	}
+
+	.kio-now-card::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 2px;
+		background: linear-gradient(90deg, transparent, rgba(179, 148, 86, 0.75), rgba(181, 70, 47, 0.45), transparent);
+		opacity: 0.65;
+	}
+
+	.kio-now-card::after {
+		content: "";
+		position: absolute;
+		right: -3.5rem;
+		bottom: -4rem;
+		width: 11rem;
+		height: 11rem;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(95, 128, 115, 0.1), transparent 68%);
+		pointer-events: none;
+		transition: transform 0.8s ease;
+	}
+
+	.kio-now-card:hover {
+		transform: translateY(-8px);
+		border-color: rgba(179, 148, 86, 0.55);
+		box-shadow:
+			0 34px 60px -32px rgba(44, 58, 49, 0.52),
+			inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	}
+
+	.kio-now-card:hover::after {
+		transform: scale(1.3);
+	}
+
+	.kio-card-num {
+		position: absolute;
+		top: 0.35rem;
+		right: 1rem;
+		font-family: var(--font-calligraphy);
+		font-size: 4.4rem;
+		line-height: 1;
+		color: rgba(95, 128, 115, 0.13);
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.kio-card-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		position: relative;
+		z-index: 1;
+	}
+
+	.kio-card-medallion {
+		display: grid;
+		place-items: center;
+		width: 4.15rem;
+		height: 4.15rem;
+		border-radius: 50%;
+		font-family: var(--font-calligraphy);
+		font-size: 2.05rem;
+		line-height: 1;
+		color: #355245;
+		background: radial-gradient(circle at 38% 32%, #ffffff, #eef3ee 58%, #dfe9e2 100%);
+		border: 1px solid rgba(95, 128, 115, 0.35);
+		box-shadow:
+			inset 0 0 0 4px rgba(255, 255, 255, 0.7),
+			0 0 0 1px rgba(179, 148, 86, 0.3),
+			0 12px 22px -14px rgba(45, 67, 55, 0.5);
+		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.kio-now-card:hover .kio-card-medallion {
+		transform: rotate(-6deg) scale(1.05);
+	}
+
+	.kio-card-no {
+		font-family: var(--font-latin);
+		font-size: 0.9rem;
+		letter-spacing: 0.22em;
+		color: #a39986;
+		padding-right: 0.2rem;
+	}
+
+	.kio-card-tag {
+		margin-top: 1.5rem;
+		font-size: 0.68rem;
+		font-weight: 500;
+		letter-spacing: 0.22em;
+		color: #8b8170;
+		text-transform: uppercase;
+	}
+
+	.kio-card-title {
+		margin-top: 0.55rem;
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		font-weight: 400;
+		line-height: 1.35;
+		letter-spacing: 0.04em;
+		color: #28332d;
+		position: relative;
+		z-index: 1;
+	}
+
+	.kio-card-desc {
+		margin-top: 0.8rem;
+		font-size: 0.89rem;
+		line-height: 1.95;
+		color: #5c564b;
+		flex: 1;
+		position: relative;
+		z-index: 1;
+	}
+
+	.kio-card-foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.8rem;
+		margin-top: 1.2rem;
+		padding-top: 0.95rem;
+		border-top: 1px dashed rgba(95, 128, 115, 0.22);
+		position: relative;
+		z-index: 1;
+	}
+
+	.kio-card-meta {
+		font-size: 0.68rem;
+		letter-spacing: 0.1em;
+		color: #8b8170;
+	}
+
+	.kio-card-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.68rem;
+		letter-spacing: 0.14em;
+		color: #7a4a3b;
+		white-space: nowrap;
+	}
+
+	.kio-card-status i {
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--vermilion);
+		box-shadow: 0 0 0 3px rgba(181, 70, 47, 0.12);
+	}
+
+	/* ============ Mist divider ============ */
+	.kio-mist-band {
+		height: clamp(120px, 17vw, 250px);
+		margin: -1.5rem 0;
+		background: url("/images/mist.jpg") center / cover no-repeat;
+		mix-blend-mode: multiply;
+		opacity: 0.78;
+		mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 76%, transparent 100%);
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 76%, transparent 100%);
+		pointer-events: none;
+	}
+
+	/* ============ Gallery (blank for now) ============ */
+	.kio-gallery {
+		padding-top: clamp(2.5rem, 6vw, 4.5rem);
+	}
+
+	.kio-gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-top: 2.8rem;
+	}
+
+	.kio-empty-card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		min-height: 19rem;
+		padding: 2rem 2rem 1.7rem;
+		border-radius: 1.2rem;
+		background: rgba(255, 253, 248, 0.58);
+		border: 1px solid rgba(95, 128, 115, 0.2);
+		overflow: hidden;
+		text-decoration: none;
+		transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.4s ease, background 0.4s ease, box-shadow 0.5s ease;
+	}
+
+	.kio-empty-card:hover {
+		transform: translateY(-6px);
+		background: rgba(255, 253, 248, 0.9);
+		border-color: rgba(179, 148, 86, 0.55);
+		box-shadow: 0 28px 56px -36px rgba(44, 58, 49, 0.5);
+	}
+
+	.kio-empty-mark {
+		position: absolute;
+		right: 0.4rem;
+		bottom: -2.4rem;
+		font-family: var(--font-calligraphy);
+		font-size: 10.5rem;
+		line-height: 1;
+		color: rgba(95, 128, 115, 0.09);
+		pointer-events: none;
+		transition: transform 0.6s ease, color 0.6s ease;
+	}
+
+	.kio-empty-card:hover .kio-empty-mark {
+		transform: translateY(-4px) rotate(-3deg);
+		color: rgba(95, 128, 115, 0.13);
+	}
+
+	.kio-empty-label {
+		font-family: var(--font-latin);
+		font-size: 0.76rem;
+		font-style: italic;
+		letter-spacing: 0.16em;
+		color: #9a917f;
+		text-transform: uppercase;
+	}
+
+	.kio-empty-card h3 {
+		margin-top: 0.45rem;
+		font-family: var(--font-display);
+		font-size: 2rem;
+		font-weight: 400;
+		letter-spacing: 0.1em;
+		color: #2c3731;
+	}
+
+	.kio-empty-card p:not(.kio-empty-label) {
+		margin-top: 0.6rem;
+		font-size: 0.9rem;
+		line-height: 1.9;
+		color: #6a6356;
+	}
+
+	.kio-link-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 1.4rem;
+		font-size: 0.74rem;
+		letter-spacing: 0.16em;
+		color: #466358;
+		position: relative;
+		z-index: 1;
+	}
+
+	.kio-link-more i {
+		font-style: normal;
+		transition: transform 0.4s ease;
+	}
+
+	.kio-empty-card:hover .kio-link-more i {
+		transform: translateX(4px);
+	}
+
+	/* ============ Contact ============ */
+	.kio-contact {
+		padding-top: clamp(2rem, 5vw, 4rem);
+		padding-bottom: clamp(3rem, 7vw, 6rem);
+	}
+
+	.kio-contact-card {
+		position: relative;
+		max-width: 56rem;
+		margin: 0 auto;
+		padding: clamp(2.6rem, 6vw, 4.4rem) 1.5rem;
+		text-align: center;
+		border-radius: 1.4rem;
+		border: 1px solid rgba(95, 128, 115, 0.22);
+		background:
+			radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.9), rgba(255, 253, 248, 0.6) 55%, rgba(246, 242, 232, 0.5) 100%);
+		box-shadow:
+			0 36px 70px -48px rgba(44, 58, 49, 0.5),
+			inset 0 1px 0 rgba(255, 255, 255, 0.9);
+		overflow: hidden;
+	}
+
+	.kio-contact-card::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		height: 3px;
+		background: linear-gradient(90deg, transparent, rgba(179, 148, 86, 0.65), rgba(181, 70, 47, 0.4), rgba(179, 148, 86, 0.65), transparent);
+	}
+
+	.kio-contact-ornament {
+		position: absolute;
+		font-family: var(--font-calligraphy);
+		font-size: clamp(3rem, 7vw, 5.2rem);
+		color: rgba(95, 128, 115, 0.1);
+		line-height: 1;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.kio-ornament-left {
+		left: 1.4rem;
+		bottom: 1.2rem;
+	}
+
+	.kio-ornament-right {
+		right: 1.6rem;
+		top: 1.4rem;
+	}
+
+	.kio-contact-sub {
+		margin: 1rem auto 0;
+		max-width: 34rem;
+		font-family: var(--font-latin);
+		font-style: italic;
+		font-size: 1.12rem;
+		line-height: 1.7;
+		color: #7b7464;
+	}
+
+	.kio-contact-email {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.7rem;
+		margin-top: 2.1rem;
+	}
+
+	.kio-contact-email a {
+		font-family: var(--font-latin);
+		font-size: clamp(1.4rem, 3.6vw, 2.15rem);
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		color: #2e473d;
+		text-decoration: none;
+		border-bottom: 1px solid rgba(95, 128, 115, 0.4);
+		padding-bottom: 0.1rem;
+		transition: color 0.3s ease, border-color 0.3s ease;
+		overflow-wrap: anywhere;
+	}
+
+	.kio-contact-email a:hover {
+		color: var(--vermilion);
+		border-color: rgba(181, 70, 47, 0.45);
+	}
+
+	.kio-copy-btn {
+		height: 2.1rem;
+		padding: 0 0.9rem;
+		border-radius: 999px;
+		border: 1px solid rgba(95, 128, 115, 0.35);
+		background: rgba(255, 253, 248, 0.7);
+		font-family: var(--font-body);
+		font-size: 0.7rem;
+		letter-spacing: 0.16em;
+		color: #4f655b;
+		cursor: pointer;
+		transition: all 0.3s ease;
+	}
+
+	.kio-copy-btn:hover {
+		background: var(--celadon);
+		border-color: var(--celadon);
+		color: #fffaf0;
+	}
+
+	.kio-contact-socials {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.65rem;
+		margin-top: 2.3rem;
+	}
+
+	.kio-contact-socials a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		height: 2.45rem;
+		padding: 0 1rem;
+		border-radius: 999px;
+		border: 1px solid rgba(95, 128, 115, 0.24);
+		background: rgba(255, 254, 250, 0.55);
+		color: #4b5c53;
+		font-family: var(--font-body);
+		font-size: 0.74rem;
+		letter-spacing: 0.1em;
+		text-decoration: none;
+		transition: all 0.35s ease;
+	}
+
+	.kio-contact-socials a:hover {
+		background: #345247;
+		border-color: #345247;
+		color: #fbf5e8;
+		transform: translateY(-2px);
+	}
+
+	.kio-contact-socials a span {
+		padding-top: 1px;
+	}
+
+	/* ============ Toast ============ */
+	.kio-toast {
+		position: fixed;
+		left: 50%;
+		bottom: 2rem;
+		z-index: 100;
+		transform: translate(-50%, 1rem);
+		padding: 0.65rem 1.15rem;
+		border-radius: 999px;
+		background: rgba(40, 56, 48, 0.92);
+		color: #fbf5e8;
+		font-size: 0.76rem;
+		letter-spacing: 0.14em;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.3s ease, transform 0.3s ease;
+		backdrop-filter: blur(8px);
+	}
+
+	.kio-toast.is-show {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+
+	/* ============ Responsive ============ */
+	@media (max-width: 1100px) {
+		.kio-side-poem {
+			display: none;
+		}
+	}
+
+	@media (max-width: 960px) {
+		.kio-preface-grid {
+			grid-template-columns: 1fr;
+			gap: 4.5rem;
+		}
+		.kio-portrait-stage {
+			width: min(21rem, 72vw);
+		}
+		.kio-preface-text {
+			max-width: 38rem;
+			margin: 0 auto;
+		}
+		.kio-now-grid {
+			grid-template-columns: 1fr;
+			max-width: 34rem;
+			margin-left: auto;
+			margin-right: auto;
+		}
+		.kio-now-card {
+			min-height: 0;
+		}
+		.kio-now-card .kio-card-desc {
+			flex: none;
+			margin-bottom: 1.2rem;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.kio-hero {
+			min-height: 100svh;
+			align-items: flex-end;
+		}
+		.kio-hero-bg {
+			background-position: 58% bottom;
+			inset: 0;
+		}
+		.kio-hero-veil {
+			background:
+				linear-gradient(180deg, rgba(248, 245, 238, 0.62) 0%, rgba(248, 245, 238, 0.42) 22%, rgba(248, 245, 238, 0.6) 46%, rgba(248, 245, 238, 0.92) 66%, rgba(245, 241, 231, 0.99) 100%);
+		}
+		.kio-hero-frame {
+			inset: 0.7rem;
+		}
+		.kio-hero-inner {
+			padding: 7.5rem 1.5rem 5.6rem;
+		}
+		.kio-hero-copy {
+			max-width: 100%;
+		}
+		.kio-hero-latin {
+			font-size: clamp(5rem, 24vw, 7.5rem);
+		}
+		.kio-hero-lead {
+			font-size: clamp(1.55rem, 7.4vw, 2.1rem);
+		}
+		.kio-hero-lines {
+			font-size: 0.86rem;
+			letter-spacing: 0.1em;
+		}
+		.kio-hero-actions {
+			margin-top: 1.7rem;
+		}
+		.kio-btn {
+			height: 2.8rem;
+			padding: 0 1.25rem;
+			font-size: 0.78rem;
+		}
+		.kio-scroll-cue {
+			display: none;
+		}
+		.kio-section {
+			padding-left: 1.15rem;
+			padding-right: 1.15rem;
+		}
+		.kio-portrait-caption {
+			bottom: -2.4rem;
+		}
+		.kio-gallery-grid {
+			grid-template-columns: 1fr;
+		}
+		.kio-empty-card {
+			min-height: 15rem;
+		}
+		.kio-contact-card {
+			padding-left: 1.1rem;
+			padding-right: 1.1rem;
+		}
+		.kio-contact-ornament {
+			font-size: 2.6rem;
+			opacity: 0.7;
+		}
+		.kio-contact-socials a {
+			padding: 0 0.8rem;
+		}
+	}
+
+	/* ============ Reduced motion ============ */
+	@media (prefers-reduced-motion: reduce) {
+		.kio-petals,
+		.kio-portrait-stage::before,
+		.kio-scroll-cue i {
+			animation: none !important;
+		}
+		.kio-hero-bg {
+			transform: none;
+		}
+		.kio-now-card,
+		.kio-empty-card,
+		.kio-btn {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	// Gentle parallax on the hero landscape.
+	const hero = document.querySelector<HTMLElement>(".kio-hero");
+	const heroBg = document.querySelector<HTMLElement>(".kio-hero-bg");
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+	if (hero && heroBg && !reduceMotion) {
+		let ticking = false;
+		const update = () => {
+			const rect = hero.getBoundingClientRect();
+			const progress = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height, 1)));
+			heroBg.style.setProperty("--hero-shift", `${(progress * 46).toFixed(1)}px`);
+			ticking = false;
+		};
+		window.addEventListener(
+			"scroll",
+			() => {
+				if (!ticking) {
+					ticking = true;
+					requestAnimationFrame(update);
+				}
+			},
+			{ passive: true },
+		);
+		update();
+	}
+
+	// Copy email address.
+	const toast = document.querySelector<HTMLElement>(".kio-toast");
+	let toastTimer: number | undefined;
+	const showToast = (message: string) => {
+		if (!toast) return;
+		toast.textContent = message;
+		toast.classList.add("is-show");
+		window.clearTimeout(toastTimer);
+		toastTimer = window.setTimeout(() => toast.classList.remove("is-show"), 2200);
+	};
+
+	document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+			const value = btn.dataset.copy || "";
+			try {
+				await navigator.clipboard.writeText(value);
+				showToast("已复制到剪贴板");
+				btn.textContent = "已复制";
+				window.setTimeout(() => (btn.textContent = "复制"), 1800);
+			} catch {
+				showToast(value);
+			}
+		});
+	});
+</script>

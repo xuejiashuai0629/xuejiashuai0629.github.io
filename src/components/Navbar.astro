@@ -1,0 +1,81 @@
+---
+import { Icon } from "astro-icon/components";
+import { navBarConfig } from "../config";
+import { LinkPresets } from "../constants/link-presets";
+import { LinkPreset, type NavBarLink } from "../types/config";
+import { url } from "../utils/url-utils";
+import Search from "./Search.svelte";
+import NavMenuPanel from "./widget/NavMenuPanel.astro";
+
+let links: NavBarLink[] = navBarConfig.links.map(
+	(item: NavBarLink | LinkPreset): NavBarLink => {
+		if (typeof item === "number") {
+			return LinkPresets[item];
+		}
+		return item;
+	},
+);
+
+const currentPath = Astro.url.pathname;
+const isActive = (link: NavBarLink) =>
+	link.url === "/"
+		? currentPath === "/" || currentPath === ""
+		: currentPath.startsWith(link.url);
+---
+
+<div id="navbar" class="z-50 onload-animation">
+    <div class="kio-navbar">
+        <a href={url("/")} class="kio-brand" aria-label="Kio · 首页">
+            <span class="kio-brand-seal" aria-hidden="true">K</span>
+            <span class="kio-brand-text">
+                <span class="kio-brand-name">Kio</span>
+                <span class="kio-brand-sub">薛嘉帅</span>
+            </span>
+        </a>
+
+        <nav class="kio-nav-links" aria-label="主导航">
+            {links.map((l) => (
+                <a
+                    aria-label={l.name}
+                    href={l.external ? l.url : url(l.url)}
+                    target={l.external ? "_blank" : null}
+                    rel={l.external ? "noopener noreferrer" : null}
+                    class:list={["kio-nav-link", { "is-active": isActive(l) }]}
+                >
+                    {l.name}
+                </a>
+            ))}
+        </nav>
+
+        <div class="kio-nav-tools">
+            <div class="kio-search">
+                <Search client:only="svelte"></Search>
+            </div>
+            <button
+                aria-label="打开菜单"
+                name="Nav Menu"
+                class="kio-icon-btn kio-menu-btn"
+                id="nav-menu-switch"
+            >
+                <Icon name="material-symbols:menu-rounded" class="text-[1.35rem]"></Icon>
+            </button>
+        </div>
+
+        <NavMenuPanel links={links}></NavMenuPanel>
+    </div>
+</div>
+
+<script>
+function loadButtonScript() {
+    const menuBtn = document.getElementById("nav-menu-switch");
+    if (menuBtn) {
+        menuBtn.onclick = function () {
+            const menuPanel = document.getElementById("nav-menu-panel");
+            if (menuPanel) {
+                menuPanel.classList.toggle("float-panel-closed");
+            }
+        };
+    }
+}
+loadButtonScript();
+</script>

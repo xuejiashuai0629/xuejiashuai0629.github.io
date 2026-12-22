@@ -1,0 +1,518 @@
+---
+import { Icon } from "astro-icon/components";
+import KioLayout from "@layouts/KioLayout.astro";
+import { profileConfig } from "../config";
+
+const currentItems = [
+	{
+		glyph: "量",
+		title: "单一商品期货量化",
+		desc: "目前投入最多的一件事。在概率与纪律之间，打磨一套可以反复验证的系统。",
+	},
+	{
+		glyph: "游",
+		title: "创意旅游生态应用",
+		desc: "一个面向旅行者的 ToC 应用，把灵感、路线与同行的人连在一起。",
+	},
+	{
+		glyph: "信",
+		title: "Fuse",
+		desc: "为澳洲分包商做的 ToB 工具，帮助他们催收、维权。",
+	},
+	{
+		glyph: "文",
+		title: "小软件出海与写作",
+		desc: "把做产品、做增长、踩坑与想明白的事写下来，发在 X 和小红书。",
+	},
+];
+---
+
+<KioLayout title="关于 · Kio" description="Kio（薛嘉帅），浙江大学竺可桢学院 2026 级本科生，混合班计算机科学方向。">
+	<header class="kio-about-hero">
+		<div class="kio-about-mist" aria-hidden="true"></div>
+		<span class="kio-about-word" aria-hidden="true">我</span>
+		<div class="kio-container kio-about-hero-inner">
+			<p class="kio-kicker">己 · About</p>
+			<h1 class="kio-about-title">关于我</h1>
+			<p class="kio-about-lead">Hello, I'm Kio.</p>
+		</div>
+	</header>
+
+	<main class="kio-about">
+		<div class="kio-container kio-about-grid">
+			<aside class="kio-about-card kio-reveal">
+				<div class="kio-about-avatar">
+					<img
+						src="/images/kio-avatar.webp"
+						alt="Kio 的头像：蓝发、戴黑色长翅帽、身穿红色汉服的女孩"
+						width="900"
+						height="1016"
+						loading="eager"
+					/>
+				</div>
+				<span class="kio-about-seal" aria-hidden="true">K</span>
+				<h2>Kio</h2>
+				<p class="kio-about-cn">薛嘉帅</p>
+				<div class="kio-about-meta">
+					<span>浙江大学 · 竺可桢学院</span>
+					<span>混合班 · 计算机科学方向</span>
+					<span>2026 级</span>
+				</div>
+				<p class="kio-about-tagline">Building small software for global users.</p>
+				<div class="kio-about-links">
+					{profileConfig.links.map((item) => (
+						<a href={item.url} target="_blank" rel="noopener noreferrer me" aria-label={item.name} title={item.name}>
+							<Icon name={item.icon} class="text-[1.05rem]" />
+						</a>
+					))}
+				</div>
+			</aside>
+
+			<div class="kio-about-content">
+				<section class="kio-about-block kio-reveal">
+					<p class="kio-block-index">01</p>
+					<h2>我是谁</h2>
+					<p>
+						我是薛嘉帅，可以叫我 Kio。2008 年出生，浙江大学竺可桢学院 2026 级本科生，混合班计算机科学方向。
+					</p>
+					<p>
+						目前在做的最主要的事是单一商品期货量化；同时在做小软件出海，并在 X、小红书上记录过程。我把这个网站当作自己的公开笔记本。
+					</p>
+				</section>
+
+				<section class="kio-about-block kio-reveal">
+					<p class="kio-block-index">02</p>
+					<h2>现在在做的事</h2>
+					<ul class="kio-about-now">
+						{currentItems.map((item) => (
+							<li>
+								<span class="kio-about-glyph" aria-hidden="true">{item.glyph}</span>
+								<div>
+									<h3>{item.title}</h3>
+									<p>{item.desc}</p>
+								</div>
+							</li>
+						))}
+					</ul>
+				</section>
+
+				<section class="kio-about-block kio-reveal">
+					<p class="kio-block-index">03</p>
+					<h2>关于这个网站</h2>
+					<p>
+						这里是我的公开笔记本。我会写下出海、量化、产品和个人成长里的真实记录。
+					</p>
+					<p>
+						不保证每篇都正确，但保证每篇都来自做过的事。如果刚好对你有用，那就更好了。
+					</p>
+				</section>
+
+				<section class="kio-about-block kio-reveal">
+					<p class="kio-block-index">04</p>
+					<h2>未来</h2>
+					<p>
+						计划利用浙江大学的平台优势去创业，方向还没有确定。在那之前，先把手里的小事一件件做成，并持续寻找那个值得投入很多年的问题。
+					</p>
+				</section>
+
+				<section class="kio-about-contact kio-reveal">
+					<p class="kio-about-contact-kicker">不妨来信</p>
+					<a class="kio-about-mail" href="mailto:xuejiashuai0629@gmail.com">xuejiashuai0629@gmail.com</a>
+					<div class="kio-about-socials">
+						{profileConfig.links.map((item) => (
+							<a href={item.url} target="_blank" rel="noopener noreferrer me">
+								<Icon name={item.icon} class="text-[1rem]" />
+								<span>{item.name}</span>
+							</a>
+						))}
+					</div>
+				</section>
+
+				<p class="kio-about-credit">
+					本站使用 Astro 与 Fuwari 主题改造，托管于 GitHub Pages。头像与视觉素材由 AI 生成。
+				</p>
+			</div>
+		</div>
+	</main>
+</KioLayout>
+
+<style>
+	.kio-about-hero {
+		position: relative;
+		padding: 10.5rem 1.5rem 4.5rem;
+		overflow: hidden;
+		border-bottom: 1px solid rgba(95, 128, 115, 0.14);
+	}
+
+	.kio-about-mist {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(180deg, rgba(248, 245, 238, 0.3) 0%, rgba(248, 245, 238, 0.72) 55%, rgba(245, 241, 231, 0.98) 100%),
+			url("/images/mist.jpg") center 40% / cover no-repeat;
+		opacity: 0.8;
+		pointer-events: none;
+	}
+
+	.kio-about-hero-inner {
+		position: relative;
+		z-index: 2;
+	}
+
+	.kio-about-word {
+		position: absolute;
+		right: 4vw;
+		top: 6.5rem;
+		z-index: 1;
+		font-family: var(--font-calligraphy);
+		font-size: clamp(9rem, 22vw, 17rem);
+		line-height: 1;
+		color: rgba(74, 105, 92, 0.12);
+		pointer-events: none;
+		user-select: none;
+		transform: rotate(-3deg);
+	}
+
+	.kio-about-title {
+		margin-top: 0.9rem;
+		font-family: var(--font-display);
+		font-size: clamp(2.5rem, 5.5vw, 4rem);
+		font-weight: 400;
+		line-height: 1.25;
+		letter-spacing: 0.1em;
+		color: #28322d;
+	}
+
+	.kio-about-lead {
+		margin-top: 0.9rem;
+		font-family: var(--font-latin);
+		font-style: italic;
+		font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+		color: #587163;
+	}
+
+	.kio-about {
+		padding: clamp(3rem, 7vw, 5.5rem) 1.5rem 0;
+	}
+
+	.kio-about-grid {
+		display: grid;
+		grid-template-columns: 18.5rem minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 4.5rem);
+		align-items: start;
+	}
+
+	.kio-about-card {
+		position: sticky;
+		top: 6.5rem;
+		padding: 2rem 1.6rem 1.7rem;
+		text-align: center;
+		border-radius: 1.3rem;
+		background: linear-gradient(165deg, rgba(255, 253, 248, 0.92), rgba(250, 246, 236, 0.7));
+		border: 1px solid rgba(95, 128, 115, 0.17);
+		box-shadow:
+			0 24px 56px -40px rgba(44, 58, 49, 0.5),
+			inset 0 1px 0 rgba(255, 255, 255, 0.85);
+	}
+
+	.kio-about-avatar {
+		width: 9.5rem;
+		height: 9.5rem;
+		margin: 0 auto;
+		border-radius: 50%;
+		overflow: hidden;
+		border: 4px solid rgba(255, 253, 248, 0.92);
+		box-shadow:
+			0 0 0 1px rgba(179, 148, 86, 0.55),
+			0 22px 40px -24px rgba(42, 63, 52, 0.55);
+	}
+
+	.kio-about-avatar img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 24%;
+	}
+
+	.kio-about-seal {
+		display: grid;
+		place-items: center;
+		width: 2.1rem;
+		height: 2.1rem;
+		margin: -1.15rem auto 0;
+		position: relative;
+		z-index: 2;
+		border-radius: 0.34rem;
+		background: linear-gradient(145deg, #bb4a33, #a53a26);
+		color: #fdf5e5;
+		font-family: var(--font-latin);
+		font-size: 1.25rem;
+		font-weight: 600;
+		box-shadow: inset 0 0 0 1px rgba(255, 246, 228, 0.4);
+		transform: rotate(3deg);
+	}
+
+	.kio-about-card h2 {
+		margin-top: 0.8rem;
+		font-family: var(--font-latin);
+		font-size: 2.2rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		line-height: 1;
+		color: #2b332e;
+	}
+
+	.kio-about-cn {
+		margin-top: 0.45rem;
+		font-family: var(--font-display);
+		font-size: 0.92rem;
+		letter-spacing: 0.42em;
+		padding-left: 0.42em;
+		color: #6f685b;
+	}
+
+	.kio-about-meta {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		margin-top: 1.3rem;
+		padding-top: 1.1rem;
+		border-top: 1px dashed rgba(95, 128, 115, 0.25);
+		font-size: 0.76rem;
+		line-height: 1.6;
+		letter-spacing: 0.08em;
+		color: #58564c;
+	}
+
+	.kio-about-tagline {
+		margin-top: 1.1rem;
+		font-family: var(--font-latin);
+		font-style: italic;
+		font-size: 1rem;
+		line-height: 1.5;
+		color: #4f6b5f;
+	}
+
+	.kio-about-links {
+		display: flex;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-top: 1.2rem;
+	}
+
+	.kio-about-links a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.4rem;
+		height: 2.4rem;
+		border-radius: 50%;
+		border: 1px solid rgba(95, 128, 115, 0.24);
+		color: #4b6055;
+		background: rgba(255, 254, 250, 0.55);
+		transition: all 0.3s ease;
+	}
+
+	.kio-about-links a:hover {
+		background: var(--celadon);
+		border-color: var(--celadon);
+		color: #fffaf0;
+		transform: translateY(-2px);
+	}
+
+	.kio-about-content {
+		display: flex;
+		flex-direction: column;
+		gap: 2.6rem;
+	}
+
+	.kio-about-block {
+		position: relative;
+		padding-bottom: 2.3rem;
+		border-bottom: 1px dashed rgba(95, 128, 115, 0.24);
+	}
+
+	.kio-block-index {
+		position: absolute;
+		top: -0.35rem;
+		right: 0.2rem;
+		font-family: var(--font-latin);
+		font-size: 2.6rem;
+		font-weight: 500;
+		line-height: 1;
+		color: rgba(95, 128, 115, 0.2);
+	}
+
+	.kio-about-block h2 {
+		font-family: var(--font-display);
+		font-size: clamp(1.5rem, 2.8vw, 2rem);
+		font-weight: 400;
+		letter-spacing: 0.08em;
+		color: #2b342f;
+	}
+
+	.kio-about-block > p:not(.kio-block-index) {
+		margin-top: 0.9rem;
+		font-size: 0.96rem;
+		line-height: 2.08;
+		color: #49453c;
+		max-width: 44rem;
+	}
+
+	.kio-about-now {
+		list-style: none;
+		margin: 1.4rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+
+	.kio-about-now li {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		padding: 1rem 1.15rem;
+		border-radius: 0.95rem;
+		background: rgba(255, 253, 248, 0.55);
+		border: 1px solid rgba(95, 128, 115, 0.14);
+	}
+
+	.kio-about-glyph {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.85rem;
+		height: 2.85rem;
+		border-radius: 50%;
+		font-family: var(--font-calligraphy);
+		font-size: 1.5rem;
+		line-height: 1;
+		color: #355245;
+		background: radial-gradient(circle at 38% 32%, #ffffff, #eef3ee 58%, #dfe9e2 100%);
+		border: 1px solid rgba(95, 128, 115, 0.32);
+		box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.7);
+	}
+
+	.kio-about-now h3 {
+		font-family: var(--font-display);
+		font-size: 1.1rem;
+		font-weight: 400;
+		letter-spacing: 0.05em;
+		color: #2c3731;
+		line-height: 1.4;
+	}
+
+	.kio-about-now p {
+		margin-top: 0.3rem;
+		font-size: 0.86rem;
+		line-height: 1.85;
+		color: #655e52;
+	}
+
+	.kio-about-contact {
+		padding: 1.8rem 1.6rem;
+		border-radius: 1.1rem;
+		border: 1px solid rgba(179, 148, 86, 0.35);
+		background: rgba(255, 253, 248, 0.62);
+		text-align: center;
+	}
+
+	.kio-about-contact-kicker {
+		font-size: 0.68rem;
+		letter-spacing: 0.34em;
+		color: #8b8170;
+	}
+
+	.kio-about-mail {
+		display: inline-block;
+		margin-top: 0.65rem;
+		font-family: var(--font-latin);
+		font-size: clamp(1.45rem, 3.4vw, 2rem);
+		font-weight: 500;
+		color: #2e473d;
+		text-decoration: none;
+		border-bottom: 1px solid rgba(95, 128, 115, 0.4);
+		overflow-wrap: anywhere;
+		transition: color 0.3s ease, border-color 0.3s ease;
+	}
+
+	.kio-about-mail:hover {
+		color: var(--vermilion);
+		border-color: rgba(181, 70, 47, 0.45);
+	}
+
+	.kio-about-socials {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.55rem;
+		margin-top: 1.3rem;
+	}
+
+	.kio-about-socials a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		height: 2.3rem;
+		padding: 0 0.9rem;
+		border-radius: 999px;
+		border: 1px solid rgba(95, 128, 115, 0.24);
+		background: rgba(255, 254, 250, 0.55);
+		color: #4b5c53;
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-decoration: none;
+		transition: all 0.35s ease;
+	}
+
+	.kio-about-socials a:hover {
+		background: #345247;
+		border-color: #345247;
+		color: #fbf5e8;
+		transform: translateY(-2px);
+	}
+
+	.kio-about-credit {
+		font-size: 0.7rem;
+		line-height: 1.9;
+		letter-spacing: 0.06em;
+		color: #9a917f;
+		text-align: center;
+		padding-top: 0.4rem;
+	}
+
+	@media (max-width: 900px) {
+		.kio-about-grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+		.kio-about-card {
+			position: relative;
+			top: 0;
+			max-width: 22rem;
+			margin: 0 auto;
+			width: 100%;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.kio-about-hero {
+			padding-top: 8.5rem;
+		}
+		.kio-about-word {
+			right: -1rem;
+			top: 5.5rem;
+			opacity: 0.7;
+		}
+		.kio-about-now li {
+			padding: 0.9rem 0.9rem;
+			gap: 0.75rem;
+		}
+		.kio-about-glyph {
+			width: 2.5rem;
+			height: 2.5rem;
+			font-size: 1.3rem;
+		}
+	}
+</style>
