@@ -24,7 +24,7 @@ const overlay = Buffer.from(`
   <rect x="96" y="108" width="60" height="60" rx="9" fill="none" stroke="#fdf3df" stroke-opacity="0.55" stroke-width="1.5"/>
   <text x="126" y="152" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="42" fill="#fdf3df">K</text>
   <text x="88" y="320" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="500" font-size="190" fill="#24332d" letter-spacing="-2">Kio</text>
-  <text x="96" y="378" font-family="SimSun, 'Songti SC', serif" font-size="30" fill="#5b5548" letter-spacing="16">薛嘉帅</text>
+  <text x="96" y="378" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="28" fill="#5b5548" letter-spacing="3">Builder · Writer</text>
   <line x1="96" y1="418" x2="520" y2="418" stroke="#b39456" stroke-opacity="0.65" stroke-width="1.5"/>
   <text x="96" y="468" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#33564a">Building small software</text>
   <text x="96" y="510" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#33564a">for global users.</text>

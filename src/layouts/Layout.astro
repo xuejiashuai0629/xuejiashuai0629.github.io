@@ -75,6 +75,13 @@ if (!lang) {
 }
 const siteLang = lang.replace("_", "-");
 
+// Bilingual routing: English lives at the root, Chinese under /zh/.
+const currentPath = Astro.url.pathname;
+const isZhPath = currentPath === "/zh" || currentPath.startsWith("/zh/");
+const enPath = isZhPath ? currentPath.replace(/^\/zh/, "") || "/" : currentPath;
+const zhPath = isZhPath ? currentPath : currentPath === "/" ? "/zh/" : `/zh${currentPath}`;
+const siteOrigin = Astro.site ?? new URL("https://xuejiashuai0629.github.io/");
+
 const bannerOffsetByPosition = {
 	top: `${BANNER_HEIGHT_EXTEND}vh`,
 	center: `${BANNER_HEIGHT_EXTEND / 2}vh`,
@@ -143,6 +150,10 @@ const bannerOffset =
 
 
 		<slot name="head"></slot>
+
+		<link rel="alternate" hreflang="en" href={new URL(enPath, siteOrigin).href} />
+		<link rel="alternate" hreflang="zh-CN" href={new URL(zhPath, siteOrigin).href} />
+		<link rel="alternate" hreflang="x-default" href={new URL(enPath, siteOrigin).href} />
 
 		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
 

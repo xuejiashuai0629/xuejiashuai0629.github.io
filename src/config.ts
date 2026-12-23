@@ -9,7 +9,7 @@ import type {
 export const siteConfig: SiteConfig = {
 	title: "Kio",
 	subtitle: "Building small software for global users.",
-	lang: "zh_CN",
+	lang: "en",
 	themeColor: {
 		hue: 158,
 		fixed: true,
@@ -38,10 +38,10 @@ export const siteConfig: SiteConfig = {
 
 export const navBarConfig: NavBarConfig = {
 	links: [
-		{ name: "首页", url: "/" },
-		{ name: "文章", url: "/blog/" },
-		{ name: "产品", url: "/products/" },
-		{ name: "关于", url: "/about/" },
+		{ name: "Home", url: "/" },
+		{ name: "Writing", url: "/blog/" },
+		{ name: "Products", url: "/products/" },
+		{ name: "About", url: "/about/" },
 	],
 };
 
@@ -56,7 +56,7 @@ export const profileConfig: ProfileConfig = {
 			url: "https://x.com/xbbuon",
 		},
 		{
-			name: "小红书",
+			name: "Xiaohongshu",
 			icon: "simple-icons:xiaohongshu",
 			url: "https://www.xiaohongshu.com/user/profile/6b2a5df7000000003301ad84",
 		},
@@ -68,7 +68,7 @@ export const profileConfig: ProfileConfig = {
 		{
 			name: "Email",
 			icon: "fa6-solid:envelope",
-			url: "mailto:xuejiashuai0629@gmail.com",
+			url: "mailto:jiashuaixue94@gmail.com",
 		},
 	],
 };

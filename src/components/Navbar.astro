@@ -1,45 +1,48 @@
 ---
 import { Icon } from "astro-icon/components";
-import { navBarConfig } from "../config";
-import { LinkPresets } from "../constants/link-presets";
-import { LinkPreset, type NavBarLink } from "../types/config";
+import { commonCopy, getKioNav, kioPath, type KioLang } from "../i18n/kio";
 import { url } from "../utils/url-utils";
 import Search from "./Search.svelte";
 import NavMenuPanel from "./widget/NavMenuPanel.astro";
 
-let links: NavBarLink[] = navBarConfig.links.map(
-	(item: NavBarLink | LinkPreset): NavBarLink => {
-		if (typeof item === "number") {
-			return LinkPresets[item];
-		}
-		return item;
-	},
-);
+interface Props {
+	lang?: KioLang;
+}
 
-const currentPath = Astro.url.pathname;
-const isActive = (link: NavBarLink) =>
-	link.url === "/"
-		? currentPath === "/" || currentPath === ""
-		: currentPath.startsWith(link.url);
+let { lang = "en" } = Astro.props;
+
+const t = commonCopy[lang];
+const links = getKioNav(lang);
+const currentPath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const homeUrl = kioPath(lang, "/");
+
+const isActive = (link: { url: string }) =>
+	link.url === homeUrl ? currentPath === homeUrl : currentPath.startsWith(link.url);
+
+const isZh = currentPath === "/zh/" || currentPath.startsWith("/zh/");
+const switchHref = isZh
+	? currentPath.replace(/^\/zh/, "") || "/"
+	: currentPath === "/"
+		? "/zh/"
+		: `/zh${currentPath}`;
+const brandSub = lang === "zh" ? "构建者" : "Builder";
 ---
 
 <div id="navbar" class="z-50 onload-animation">
     <div class="kio-navbar">
-        <a href={url("/")} class="kio-brand" aria-label="Kio · 首页">
+        <a href={url(homeUrl)} class="kio-brand" aria-label={t.homeLabel}>
             <span class="kio-brand-seal" aria-hidden="true">K</span>
             <span class="kio-brand-text">
                 <span class="kio-brand-name">Kio</span>
-                <span class="kio-brand-sub">薛嘉帅</span>
+                <span class="kio-brand-sub">{brandSub}</span>
             </span>
         </a>
 
-        <nav class="kio-nav-links" aria-label="主导航">
+        <nav class="kio-nav-links" aria-label={t.navLabel}>
             {links.map((l) => (
                 <a
                     aria-label={l.name}
-                    href={l.external ? l.url : url(l.url)}
-                    target={l.external ? "_blank" : null}
-                    rel={l.external ? "noopener noreferrer" : null}
+                    href={url(l.url)}
                     class:list={["kio-nav-link", { "is-active": isActive(l) }]}
                 >
                     {l.name}
@@ -48,11 +51,20 @@ const isActive = (link: NavBarLink) =>
         </nav>
 
         <div class="kio-nav-tools">
+            <a
+                class="kio-lang-switch"
+                href={switchHref}
+                aria-label={t.languageSwitchLabel}
+                title={t.languageSwitchLabel}
+                hreflang={isZh ? "en" : "zh-CN"}
+            >
+                {t.languageSwitch}
+            </a>
             <div class="kio-search">
-                <Search client:only="svelte"></Search>
+                <Search client:only="svelte" lang={lang} />
             </div>
             <button
-                aria-label="打开菜单"
+                aria-label={t.menuLabel}
                 name="Nav Menu"
                 class="kio-icon-btn kio-menu-btn"
                 id="nav-menu-switch"

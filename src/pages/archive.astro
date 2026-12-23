@@ -1,14 +1,123 @@
 ---
-import ArchivePanel from "@components/ArchivePanel.svelte";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
-import { getSortedPostsList } from "../utils/content-utils";
+import KioLayout from "@layouts/KioLayout.astro";
+import { archiveCopy, kioPath, type KioLang } from "../i18n/kio";
+import { getSortedPosts } from "../utils/content-utils";
+import { getPostUrlBySlug } from "../utils/url-utils";
 
-const sortedPostsList = await getSortedPostsList();
+interface Props {
+	lang?: KioLang;
+}
+
+const { lang = "en" } = Astro.props as Props;
+const t = archiveCopy[lang];
+const posts = await getSortedPosts();
 ---
 
-<MainGridLayout title={i18n(I18nKey.archive)}>
-    <ArchivePanel sortedPosts={sortedPostsList} client:only="svelte"></ArchivePanel>
-</MainGridLayout>
+<KioLayout title={t.metaTitle} description={t.metaDescription} lang={lang}>
+	<div class="kio-archive-page">
+		<div class="kio-container">
+			<section class="kio-blog-head">
+				<p class="kio-blog-kicker">{t.kicker}</p>
+				<h1 class="kio-blog-title">{t.title}</h1>
+				<p class="kio-blog-sub">{t.sub}</p>
+			</section>
 
+			{posts.length > 0 ? (
+				<ul class="kio-archive-list">
+					{posts.map((entry) => (
+						<li>
+							<a href={getPostUrlBySlug(entry.slug)}>{entry.data.title}</a>
+						</li>
+					))}
+				</ul>
+			) : (
+				<div class="kio-archive-empty card-base">
+					<p>{t.empty}</p>
+					<a href={kioPath(lang, "/")}>{t.backHome} →</a>
+				</div>
+			)}
+		</div>
+	</div>
+</KioLayout>
+
+<style>
+	.kio-archive-page {
+		padding: 9.5rem 1.5rem 4rem;
+	}
+
+	.kio-blog-head {
+		position: relative;
+		padding: 2.1rem 2.4rem 1.8rem;
+		border-radius: var(--radius-large);
+		background: rgba(255, 253, 248, 0.82);
+		border: 1px solid rgba(95, 128, 115, 0.16);
+		box-shadow: 0 18px 50px -36px rgba(44, 58, 49, 0.45);
+		margin-bottom: 1rem;
+	}
+
+	.kio-blog-kicker {
+		font-size: 0.7rem;
+		letter-spacing: 0.36em;
+		color: #8b8170;
+	}
+
+	.kio-blog-title {
+		margin-top: 0.7rem;
+		font-family: var(--font-display);
+		font-size: 2.6rem;
+		font-weight: 400;
+		letter-spacing: 0.12em;
+		color: #2a2f29;
+		line-height: 1.2;
+	}
+
+	.kio-blog-sub {
+		margin-top: 0.75rem;
+		font-size: 0.9rem;
+		line-height: 1.9;
+		color: #6b6457;
+	}
+
+	.kio-archive-list {
+		list-style: none;
+		margin: 1.5rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.8rem;
+	}
+
+	.kio-archive-list a {
+		color: #345247;
+		font-size: 1.05rem;
+		text-decoration: none;
+	}
+
+	.kio-archive-empty {
+		padding: 2.5rem 1.5rem;
+		text-align: center;
+		border-radius: 1.1rem;
+	}
+
+	.kio-archive-empty p {
+		color: #655e52;
+		line-height: 1.9;
+	}
+
+	.kio-archive-empty a {
+		display: inline-block;
+		margin-top: 0.9rem;
+		color: #345247;
+		text-decoration: none;
+		letter-spacing: 0.08em;
+	}
+
+	@media (max-width: 720px) {
+		.kio-archive-page {
+			padding: 7rem 1.15rem 3rem;
+		}
+		.kio-blog-head {
+			padding: 1.6rem 1.4rem;
+		}
+	}
+</style>

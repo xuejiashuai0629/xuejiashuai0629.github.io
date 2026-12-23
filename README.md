@@ -1,38 +1,40 @@
-# Kio · 个人网站
+# Kio · Personal Website
 
-薛嘉帅（Kio）的个人主页与写作站点，基于 Astro 5 构建，部署在 GitHub Pages：
+Kio's personal site and writing notebook, built with Astro 5 and deployed to GitHub Pages:
 <https://xuejiashuai0629.github.io/>
 
-## 页面
+## Pages
 
-- `/` 首页：hero、Now、产品占位、近况、社交入口
-- `/products/` 产品陈列（等待填入真实产品）
-- `/blog/` 文章列表与文章详情（Markdown 放在 `src/content/posts/`）
-- `/about/` 关于
-- `/archive/` 归档
+English is the default at the root; Chinese mirrors it under `/zh/`.
 
-## 本地开发
+- `/` — English home: hero, preface, Now, works, contact
+- `/zh/` — Chinese home (纯中文版本)
+- `/products/` · `/zh/products/` — products
+- `/blog/` · `/zh/blog/` — writing index
+- `/about/` · `/zh/about/` — about
+- `/archive/` · `/zh/archive/` — archive
+
+## Local development
 
 ```bash
 pnpm install
 pnpm dev          # http://localhost:4321
-pnpm build        # 产物输出到 dist/
-pnpm preview      # 预览 dist/
+pnpm build        # output to dist/
+pnpm preview      # preview dist/
 ```
 
-## 修改内容
+## Editing content
 
-- 站点信息、导航、社交链接：`src/config.ts`
-- 首页文案：`src/pages/index.astro`
-- 产品页：`src/pages/products.astro`
-- 关于页：`src/pages/about.astro`
-- 博客文章：在 `src/content/posts/` 新建 `.md`，frontmatter 参考 `src/content/config.ts`
-- 生成分享图：`node scripts/make-og.mjs`
+- All bilingual page copy: `src/i18n/kio.ts` (`en` / `zh` objects)
+- Site info, nav fallback, social links: `src/config.ts`
+- English pages live in `src/pages/*.astro`; the `/zh/` routes in `src/pages/zh/` render the same page components with `lang="zh"`
+- Blog posts: add `.md` files under `src/content/posts/`
+- Regenerate the social share image: `node scripts/make-og.mjs`
 
-## 部署
+## Deployment
 
-推送到 `main` 后，GitHub Actions（`.github/workflows/deploy.yml`）自动执行 `pnpm build` 并发布到 GitHub Pages。
+Pushing to `main` triggers GitHub Actions (`.github/workflows/deploy.yml`), which runs `pnpm build` and publishes to GitHub Pages.
 
-## 致谢
+## Credits
 
-主题基于 [Fuwari](https://github.com/saicaca/fuwari)（MIT），页面结构与视觉已针对 Kio 重做。
+Based on [Fuwari](https://github.com/saicaca/fuwari) (MIT); layout and visual identity reworked for Kio.

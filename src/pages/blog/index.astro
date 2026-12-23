@@ -1,57 +1,58 @@
 ---
-import PostCard from "@components/PostCard.astro";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
+import KioLayout from "@layouts/KioLayout.astro";
+import { blogCopy, kioPath, type KioLang } from "../../i18n/kio";
 import { getSortedPosts } from "@utils/content-utils";
 import { getPostUrlBySlug } from "@utils/url-utils";
 
+interface Props {
+	lang?: KioLang;
+}
+
+const { lang = "en" } = Astro.props as Props;
+const t = blogCopy[lang];
 const posts = await getSortedPosts();
 ---
 
-<MainGridLayout title="文章" description="Kio 的文章：出海、量化、产品与踩过的坑。">
-	<section class="kio-blog-head">
-		<p class="kio-blog-kicker">文 · Writing</p>
-		<h1 class="kio-blog-title">文章</h1>
-		<p class="kio-blog-sub">
-			把做过的事、踩过的坑、想明白的道理，写在这里。
-		</p>
-	</section>
+<KioLayout title={t.metaTitle} description={t.metaDescription} lang={lang}>
+	<div class="kio-blog-page">
+		<div class="kio-container">
+			<section class="kio-blog-head">
+				<p class="kio-blog-kicker">{t.kicker}</p>
+				<h1 class="kio-blog-title">{t.title}</h1>
+				<p class="kio-blog-sub">{t.sub}</p>
+			</section>
 
-	{posts.length > 0 ? (
-		<div class="kio-post-list">
-			{posts.map((entry) => (
-				<PostCard
-					entry={entry}
-					title={entry.data.title}
-					tags={entry.data.tags}
-					category={entry.data.category}
-					published={entry.data.published}
-					updated={entry.data.updated}
-					url={getPostUrlBySlug(entry.slug)}
-					image={entry.data.image}
-					description={entry.data.description}
-					draft={entry.data.draft}
-					class:list="onload-animation"
-				/>
-			))}
+			{posts.length > 0 ? (
+				<div class="kio-post-list">
+					{posts.map((entry) => (
+						<a class="kio-post-card card-base" href={getPostUrlBySlug(entry.slug)}>
+							<h2>{entry.data.title}</h2>
+							{entry.data.description && <p>{entry.data.description}</p>}
+						</a>
+					))}
+				</div>
+			) : (
+				<div class="kio-blog-empty card-base">
+					<span class="kio-blog-empty-mark" aria-hidden="true">{t.emptyMark}</span>
+					<p class="kio-blog-empty-label">{t.emptyLabel}</p>
+					<h2>{t.emptyTitle}</h2>
+					<p>
+						{t.emptyBefore}<a href={kioPath(lang, "/")}>{t.emptyLinkHome}</a>{t.emptyMiddle}<a href={kioPath(lang, "/about/")}>{t.emptyLinkAbout}</a>{t.emptyAfter}
+					</p>
+					<div class="kio-blog-empty-rule" aria-hidden="true">
+						<span></span><i>❖</i><span></span>
+					</div>
+				</div>
+			)}
 		</div>
-	) : (
-		<div class="kio-blog-empty card-base">
-			<span class="kio-blog-empty-mark" aria-hidden="true">待</span>
-			<p class="kio-blog-empty-label">Coming soon</p>
-			<h2>第一篇文章，还在路上。</h2>
-			<p>
-				墨迹未干，先留一处白。你可以先去
-				<a href="/">首页</a> 看看我现在在做的事，或者去
-				<a href="/about/">关于</a> 认识我。
-			</p>
-			<div class="kio-blog-empty-rule" aria-hidden="true">
-				<span></span><i>❖</i><span></span>
-			</div>
-		</div>
-	)}
-</MainGridLayout>
+	</div>
+</KioLayout>
 
 <style>
+	.kio-blog-page {
+		padding: 9.5rem 1.5rem 4rem;
+	}
+
 	.kio-blog-head {
 		position: relative;
 		padding: 2.1rem 2.4rem 1.8rem;
@@ -104,8 +105,26 @@ const posts = await getSortedPosts();
 		gap: 1rem;
 	}
 
-	.kio-post-list :global(.card-base) {
+	.kio-post-card {
+		display: block;
+		padding: 1.5rem 1.8rem;
 		border-radius: 1.1rem;
+		text-decoration: none;
+		color: inherit;
+	}
+
+	.kio-post-card h2 {
+		font-family: var(--font-display);
+		font-size: 1.35rem;
+		font-weight: 400;
+		color: #2a2f29;
+	}
+
+	.kio-post-card p {
+		margin-top: 0.5rem;
+		font-size: 0.88rem;
+		line-height: 1.8;
+		color: #6b6457;
 	}
 
 	.kio-blog-empty {
@@ -152,7 +171,7 @@ const posts = await getSortedPosts();
 
 	.kio-blog-empty p:not(.kio-blog-empty-label) {
 		margin-top: 0.9rem;
-		max-width: 27rem;
+		max-width: 30rem;
 		font-size: 0.9rem;
 		line-height: 2;
 		color: #655e52;
@@ -179,5 +198,17 @@ const posts = await getSortedPosts();
 		flex: 1;
 		height: 1px;
 		background: rgba(95, 128, 115, 0.28);
+	}
+
+	@media (max-width: 720px) {
+		.kio-blog-page {
+			padding: 7rem 1.15rem 3rem;
+		}
+		.kio-blog-head {
+			padding: 1.6rem 1.4rem;
+		}
+		.kio-blog-empty {
+			padding: 2.4rem 1.4rem 2.2rem;
+		}
 	}
 </style>

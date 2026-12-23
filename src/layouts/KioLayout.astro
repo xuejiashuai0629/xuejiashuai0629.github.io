@@ -1,9 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import Navbar from "@components/Navbar.astro";
-import { navBarConfig, profileConfig } from "../config";
-import { LinkPresets } from "../constants/link-presets";
-import { LinkPreset, type NavBarLink } from "../types/config";
+import { commonCopy, getKioNav, getKioSocials, type KioLang } from "../i18n/kio";
 import { url } from "../utils/url-utils";
 import Layout from "./Layout.astro";
 
@@ -11,20 +9,21 @@ interface Props {
 	title?: string;
 	description?: string;
 	noFooter?: boolean;
+	lang?: KioLang;
 }
 
-let { title, description, noFooter = false } = Astro.props;
+let { title, description, noFooter = false, lang = "en" } = Astro.props;
 
-const links: NavBarLink[] = navBarConfig.links.map((item: NavBarLink | LinkPreset) =>
-	typeof item === "number" ? LinkPresets[item] : item,
-);
+const t = commonCopy[lang];
+const links = getKioNav(lang);
+const socials = getKioSocials(lang);
 const year = new Date().getFullYear();
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} lang={lang === "zh" ? "zh-CN" : "en"}>
 	<div class="kio-page">
 		<div class="kio-nav-fixed">
-			<Navbar />
+			<Navbar lang={lang} />
 		</div>
 
 		<slot />
@@ -35,19 +34,19 @@ const year = new Date().getFullYear();
 					<div class="kio-footer-brand">
 						<span class="kio-brand-seal" aria-hidden="true">K</span>
 						<div>
-							<p class="kio-footer-name">Kio <span>薛嘉帅</span></p>
-							<p class="kio-footer-motto">Building small software for global users.</p>
+							<p class="kio-footer-name">Kio</p>
+							<p class="kio-footer-motto">{t.footerMotto}</p>
 						</div>
 					</div>
 
-					<nav class="kio-footer-nav" aria-label="页脚导航">
+					<nav class="kio-footer-nav" aria-label={t.footerNavLabel}>
 						{links.map((l) => (
 							<a href={url(l.url)}>{l.name}</a>
 						))}
 					</nav>
 
 					<div class="kio-footer-social">
-						{profileConfig.links.map((item) => (
+						{socials.map((item) => (
 							<a href={item.url} target="_blank" rel="noopener noreferrer me" aria-label={item.name} title={item.name}>
 								<Icon name={item.icon} class="text-[1.05rem]" />
 							</a>
@@ -55,9 +54,9 @@ const year = new Date().getFullYear();
 					</div>
 				</div>
 				<div class="kio-footer-bottom">
-					<span>© {year} Kio · 薛嘉帅</span>
+					<span>© {year} Kio</span>
 					<span class="kio-footer-dot">·</span>
-					<span>浙江大学竺可桢学院</span>
+					<span>{t.footerSchool}</span>
 					<span class="kio-footer-dot">·</span>
 					<a href={url("rss.xml")}>RSS</a>
 				</div>

@@ -1,37 +1,16 @@
 ---
 import { Icon } from "astro-icon/components";
 import KioLayout from "@layouts/KioLayout.astro";
-import { profileConfig } from "../config";
+import { homeCopy, getKioSocials, KIO_EMAIL, kioPath, type KioLang } from "../i18n/kio";
 
-const nowItems = [
-	{
-		index: "壹",
-		no: "01",
-		glyph: "量",
-		tag: "Quant · 单一商品期货",
-		title: "单一商品期货量化",
-		desc: "在 K 线与概率之间，寻找可以反复验证的边际。",
-		meta: "单一品种 · 系统化交易",
-	},
-	{
-		index: "贰",
-		no: "02",
-		glyph: "游",
-		tag: "To C · 创意旅游生态",
-		title: "创意旅游生态应用",
-		desc: "把一趟旅行的灵感、路线与同行的人，安放在同一个地方。",
-		meta: "面向旅行者 · 生态应用",
-	},
-	{
-		index: "叁",
-		no: "03",
-		glyph: "信",
-		tag: "To B · Australia",
-		title: "Fuse",
-		desc: "帮助澳洲分包商催收维权，让应得的款项不再被拖延。",
-		meta: "澳洲市场 · 分包商",
-	},
-];
+interface Props {
+	lang?: KioLang;
+}
+
+const { lang = "en" } = Astro.props as Props;
+const t = homeCopy[lang];
+const socials = getKioSocials(lang);
+const nowItems = t.nowItems;
 
 const petals = [
 	{ left: "8%", delay: "0s", duration: "19s", drift: "7rem", scale: 0.9 },
@@ -45,10 +24,7 @@ const petals = [
 ];
 ---
 
-<KioLayout
-	title="Kio · 薛嘉帅"
-	description="Kio（薛嘉帅），浙江大学竺可桢学院学生。Building small software for global users. I write down what breaks. Shipping in public."
->
+<KioLayout title={t.metaTitle} description={t.metaDescription} lang={lang}>
 	<header class="kio-hero" id="top">
 		<div class="kio-hero-bg" aria-hidden="true"></div>
 		<div class="kio-hero-veil" aria-hidden="true"></div>
@@ -64,8 +40,8 @@ const petals = [
 		</div>
 
 		<div class="kio-side-poem" aria-hidden="true">
-			<p class="kio-side-text">山色空蒙雨亦奇</p>
-			<p class="kio-side-by">苏轼 · 饮湖上初晴后雨</p>
+			<p class="kio-side-text">{t.sideText}</p>
+			<p class="kio-side-by">{t.sideBy}</p>
 			<span class="kio-side-seal">K</span>
 		</div>
 
@@ -73,12 +49,12 @@ const petals = [
 			<div class="kio-hero-copy">
 				<p class="kio-eyebrow">
 					<span class="kio-eyebrow-line"></span>
-					浙江大学 · 竺可桢学院
+					{t.eyebrow}
 				</p>
 
 				<h1 class="kio-hero-title">
 					<span class="kio-hero-latin">Kio</span>
-					<span class="kio-hero-cn">薛嘉帅</span>
+					<span class="kio-hero-tagline">{t.heroTagline}</span>
 				</h1>
 
 				<div class="kio-hero-rule" aria-hidden="true">
@@ -88,34 +64,34 @@ const petals = [
 				</div>
 
 				<p class="kio-hero-lead">
-					Building small software<br />
-					<span>for global users.</span>
+					{t.heroLeadTop}<br />
+					<span>{t.heroLeadBottom}</span>
 				</p>
 
 				<ul class="kio-hero-lines">
-					<li>Freshman at ZJU.</li>
-					<li>I write down what breaks.</li>
-					<li>Shipping in public.</li>
+					{t.heroLines.map((line) => (
+						<li>{line}</li>
+					))}
 				</ul>
 
 				<div class="kio-hero-actions">
-					<a href="/products/" class="kio-btn kio-btn-primary">
-						<span>看看我在做的事</span>
+					<a href={kioPath(lang, "/products/")} class="kio-btn kio-btn-primary">
+						<span>{t.heroPrimary}</span>
 						<i aria-hidden="true">→</i>
 					</a>
-					<a href="/about/" class="kio-btn kio-btn-ghost">关于我</a>
+					<a href={kioPath(lang, "/about/")} class="kio-btn kio-btn-ghost">{t.heroGhost}</a>
 				</div>
 			</div>
 		</div>
 
-		<a class="kio-scroll-cue" href="#preface" aria-label="向下阅读">
-			<span>卷首</span>
+		<a class="kio-scroll-cue" href="#preface" aria-label={t.scrollCue}>
+			<span>{t.scrollCue}</span>
 			<i aria-hidden="true"></i>
 		</a>
 	</header>
 
 	<main class="kio-main">
-		<!-- 序 -->
+		<!-- Preface -->
 		<section class="kio-section kio-preface" id="preface">
 			<div class="kio-container kio-preface-grid">
 				<div class="kio-portrait-stage kio-reveal">
@@ -123,7 +99,7 @@ const petals = [
 					<div class="kio-portrait-disc">
 						<img
 							src="/images/kio-avatar.webp"
-							alt="Kio 的头像：蓝发、戴黑色长翅帽、身穿红色汉服的女孩"
+							alt={t.portraitAlt}
 							width="900"
 							height="1016"
 							loading="eager"
@@ -131,34 +107,27 @@ const petals = [
 					</div>
 					<img class="kio-plum" src="/images/plum.jpg" alt="" aria-hidden="true" loading="lazy" />
 					<span class="kio-portrait-stamp" aria-hidden="true">K</span>
-					<p class="kio-portrait-caption">读书 · 写代码 · 看山水</p>
+					<p class="kio-portrait-caption">{t.portraitCaption}</p>
 				</div>
 
 				<div class="kio-preface-text kio-reveal">
-					<p class="kio-kicker">序 · Preface</p>
-					<h2 class="kio-title">
-						在山水之间，<br />
-						写一些小而美的东西。
-					</h2>
-					<p class="kio-lead">
-						我是 Kio，浙江大学竺可桢学院的大一学生。现在在做三件事：一套单一商品期货的量化系统、一个关于创意旅游的 ToC 应用，以及为澳洲分包商催收维权的 ToB 工具 Fuse。
-					</p>
-					<p class="kio-body-text">
-						我把做过的事、踩过的坑、想明白的道理，都记在这里。如果你碰巧也在做着什么小而美的东西，欢迎来信。
-					</p>
-					<p class="kio-quote">把事做成，再把它写下来。</p>
-					<p class="kio-signature">Kio <span>·</span> 薛嘉帅</p>
+					<p class="kio-kicker">{t.prefaceKicker}</p>
+					<h2 class="kio-title">{t.prefaceTitle}</h2>
+					<p class="kio-lead">{t.prefaceLead}</p>
+					<p class="kio-body-text">{t.prefaceBody}</p>
+					<p class="kio-quote">{t.prefaceQuote}</p>
+					<p class="kio-signature">Kio</p>
 				</div>
 			</div>
 		</section>
 
-		<!-- 今 -->
+		<!-- Now -->
 		<section class="kio-section kio-now" id="now">
 			<div class="kio-container">
 				<header class="kio-section-head kio-reveal">
-					<p class="kio-kicker">今 · Now</p>
-					<h2 class="kio-title">此刻在做的事</h2>
-					<p class="kio-sub">Three things on my desk, in the season of building.</p>
+					<p class="kio-kicker">{t.nowKicker}</p>
+					<h2 class="kio-title">{t.nowTitle}</h2>
+					<p class="kio-sub">{t.nowSub}</p>
 				</header>
 
 				<div class="kio-now-grid">
@@ -166,7 +135,7 @@ const petals = [
 						<article class="kio-now-card kio-reveal" style={`animation-delay:${i * 90}ms`}>
 							<span class="kio-card-num" aria-hidden="true">{item.index}</span>
 							<div class="kio-card-head">
-								<span class="kio-card-medallion" aria-hidden="true">{item.glyph}</span>
+								<span class:list={["kio-card-medallion", { "is-word": lang === "en" }]} aria-hidden="true">{item.glyph}</span>
 								<span class="kio-card-no">{item.no}</span>
 							</div>
 							<p class="kio-card-tag">{item.tag}</p>
@@ -174,7 +143,7 @@ const petals = [
 							<p class="kio-card-desc">{item.desc}</p>
 							<div class="kio-card-foot">
 								<span class="kio-card-meta">{item.meta}</span>
-								<span class="kio-card-status"><i></i>进行中</span>
+								<span class="kio-card-status"><i></i>{t.status}</span>
 							</div>
 						</article>
 					))}
@@ -184,60 +153,63 @@ const petals = [
 
 		<div class="kio-mist-band" aria-hidden="true"></div>
 
-		<!-- 作 -->
+		<!-- Works -->
 		<section class="kio-section kio-gallery" id="works">
 			<div class="kio-container">
 				<header class="kio-section-head kio-reveal">
-					<p class="kio-kicker">作 · Works</p>
-					<h2 class="kio-title">作品与文字</h2>
-					<p class="kio-sub">这里暂时留白，等故事长出来。</p>
+					<p class="kio-kicker">{t.worksKicker}</p>
+					<h2 class="kio-title">{t.worksTitle}</h2>
+					<p class="kio-sub">{t.worksSub}</p>
 				</header>
 
 				<div class="kio-gallery-grid">
-					<a href="/products/" class="kio-empty-card kio-reveal">
-						<span class="kio-empty-mark" aria-hidden="true">作</span>
+					<a href={kioPath(lang, "/products/")} class="kio-empty-card kio-reveal">
+						<span class="kio-empty-mark" aria-hidden="true">{t.productMark}</span>
 						<div>
-							<p class="kio-empty-label">Products</p>
-							<h3>产品</h3>
-							<p>新作尚未揭幕，正在打磨中。</p>
+							<p class="kio-empty-label">{t.productLabel}</p>
+							<h3>{t.productTitle}</h3>
+							<p>{t.productDesc}</p>
 						</div>
-						<span class="kio-link-more">先看看我在做的事 <i aria-hidden="true">→</i></span>
+						<span class="kio-link-more">{t.productLink} <i aria-hidden="true">→</i></span>
 					</a>
-					<a href="/blog/" class="kio-empty-card kio-reveal" style="animation-delay:90ms">
-						<span class="kio-empty-mark" aria-hidden="true">文</span>
+					<a href={kioPath(lang, "/blog/")} class="kio-empty-card kio-reveal" style="animation-delay:90ms">
+						<span class="kio-empty-mark" aria-hidden="true">{t.writingMark}</span>
 						<div>
-							<p class="kio-empty-label">Writing</p>
-							<h3>文章</h3>
-							<p>墨迹未干，留待来日。</p>
+							<p class="kio-empty-label">{t.writingLabel}</p>
+							<h3>{t.writingTitle}</h3>
+							<p>{t.writingDesc}</p>
 						</div>
-						<span class="kio-link-more">去看看文章页 <i aria-hidden="true">→</i></span>
+						<span class="kio-link-more">{t.writingLink} <i aria-hidden="true">→</i></span>
 					</a>
 				</div>
 			</div>
 		</section>
 
-		<!-- 信 -->
+		<!-- Contact -->
 		<section class="kio-section kio-contact" id="contact">
 			<div class="kio-container">
 				<div class="kio-contact-card kio-reveal">
-					<span class="kio-contact-ornament kio-ornament-left" aria-hidden="true">云</span>
-					<span class="kio-contact-ornament kio-ornament-right" aria-hidden="true">起</span>
-					<p class="kio-kicker kio-kicker-center">信 · Letter</p>
-					<h2 class="kio-title">不妨来信</h2>
-					<p class="kio-contact-sub">
-						If you are building something small and beautiful,<br />
-						I would love to hear about it.
-					</p>
+					<span class="kio-contact-ornament kio-ornament-left" aria-hidden="true">{t.ornamentLeft}</span>
+					<span class="kio-contact-ornament kio-ornament-right" aria-hidden="true">{t.ornamentRight}</span>
+					<p class="kio-kicker kio-kicker-center">{t.contactKicker}</p>
+					<h2 class="kio-title">{t.contactTitle}</h2>
+					<p class="kio-contact-sub">{t.contactSub}</p>
 
 					<div class="kio-contact-email">
-						<a href="mailto:xuejiashuai0629@gmail.com">xuejiashuai0629@gmail.com</a>
-						<button type="button" class="kio-copy-btn" data-copy="xuejiashuai0629@gmail.com">
-							复制
+						<a href={`mailto:${KIO_EMAIL}`}>{KIO_EMAIL}</a>
+						<button
+							type="button"
+							class="kio-copy-btn"
+							data-copy={KIO_EMAIL}
+							data-label={t.copy}
+							data-copied={t.copied}
+						>
+							{t.copy}
 						</button>
 					</div>
 
 					<div class="kio-contact-socials">
-						{profileConfig.links.map((item) => (
+						{socials.map((item) => (
 							<a
 								href={item.url}
 								target="_blank"
@@ -254,7 +226,7 @@ const petals = [
 		</section>
 	</main>
 
-	<div class="kio-toast" role="status" aria-live="polite">已复制到剪贴板</div>
+	<div class="kio-toast" role="status" aria-live="polite" data-toast-text={t.toast}>{t.toast}</div>
 </KioLayout>
 
 <style>
@@ -456,13 +428,13 @@ const petals = [
 		text-shadow: 0 2px 24px rgba(255, 253, 245, 0.85);
 	}
 
-	.kio-hero-cn {
+	.kio-hero-tagline {
 		margin-top: 1.1rem;
 		font-family: var(--font-display);
-		font-size: clamp(1.05rem, 2vw, 1.35rem);
-		letter-spacing: 0.62em;
+		font-size: clamp(0.92rem, 1.8vw, 1.15rem);
+		letter-spacing: 0.22em;
 		color: #5b5548;
-		padding-left: 0.35rem;
+		padding-left: 0.25rem;
 		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
 	}
 
@@ -948,6 +920,14 @@ const petals = [
 			0 0 0 1px rgba(179, 148, 86, 0.3),
 			0 12px 22px -14px rgba(45, 67, 55, 0.5);
 		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.kio-card-medallion.is-word {
+		font-family: var(--font-display);
+		font-size: 0.86rem;
+		letter-spacing: 0.04em;
+		text-align: center;
+		padding: 0 0.3rem;
 	}
 
 	.kio-now-card:hover .kio-card-medallion {
@@ -1458,6 +1438,7 @@ const petals = [
 	// Copy email address.
 	const toast = document.querySelector<HTMLElement>(".kio-toast");
 	let toastTimer: number | undefined;
+	const defaultToast = toast?.dataset.toastText || "";
 	const showToast = (message: string) => {
 		if (!toast) return;
 		toast.textContent = message;
@@ -1471,9 +1452,9 @@ const petals = [
 			const value = btn.dataset.copy || "";
 			try {
 				await navigator.clipboard.writeText(value);
-				showToast("已复制到剪贴板");
-				btn.textContent = "已复制";
-				window.setTimeout(() => (btn.textContent = "复制"), 1800);
+				showToast(defaultToast);
+				btn.textContent = btn.dataset.copied || "";
+				window.setTimeout(() => (btn.textContent = btn.dataset.label || ""), 1800);
 			} catch {
 				showToast(value);
 			}

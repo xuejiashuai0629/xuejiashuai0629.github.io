@@ -205,6 +205,31 @@ h1, h2, h3, h4, h5, h6 {
 	gap: 0.15rem;
 }
 
+.kio-lang-switch {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.35rem;
+	height: 2.35rem;
+	padding: 0 0.6rem;
+	border-radius: 999px;
+	border: 1px solid rgba(95, 128, 115, 0.22);
+	background: rgba(255, 255, 255, 0.35);
+	font-family: var(--font-body);
+	font-size: 0.66rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	color: #4b6055;
+	text-decoration: none;
+	transition: all 0.3s ease;
+}
+
+.kio-lang-switch:hover {
+	background: #345247;
+	border-color: #345247;
+	color: #fbf5e8;
+}
+
 .kio-icon-btn {
 	display: inline-flex;
 	align-items: center;
